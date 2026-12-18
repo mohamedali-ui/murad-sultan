@@ -112,7 +112,16 @@
       'f.all': 'الكل', 'f.logo': 'لوجوهات', 'f.thumbnails': 'صور مصغرة يوتيوب', 'f.posters': 'بوسترات',
       'f.social': 'سوشيال ميديا', 'f.books': 'أغلفة كتب', 'f.stories': 'ستوريز', 'f.video': 'فيديوهات',
       'pending': 'الصورة في الطريق', 'note': 'كل إطار هنا فاضي ومستني شغل حقيقي. أول ما الصور توصل بتتحط مكانه واحدة واحدة.',
-      'slot': 'شغل رقم ', 'open': 'فتح'
+      'slot': 'شغل رقم ', 'open': 'فتح',
+      'testi.kicker': 'كلام عن الشغل', 'testi.title': 'كلام العملاء',
+      'testi.q1': '«طلبت لوجو لمقهى وكان عندي اسم بس. قعدنا نلف حواليه مرتين، وفي التانية جاب حاجة أبسط من اللي كنت متخيلها وطلعت هي الصح. الملفات وصلت قبل الافتتاح بيوم، فيكتور وجاهزة للوحة المحل والبروفايل.»',
+      'testi.n1': 'أحمد', 'testi.r1': 'صاحب مقهى، القاهرة',
+      'testi.q2': '«بيشتغل على الصور المصغرة بتاعة القناة. بيبعتلي نسختين كل مرة، واحدة زي ما طلبت وواحدة بفكرة تانية، وأنا بختار. التسليم في ٢٤ ساعة.»',
+      'testi.n2': 'نور', 'testi.r2': 'صاحبة قناة يوتيوب',
+      'testi.q3': '«كنت محتاج غلاف كتاب قبل معرض، والمطبعة عندها مواصفات معينة للكعب والهامش. هو اللي سأل عن المواصفات دي قبل ما يبدأ، فالملف راح للمطبعة من أول مرة من غير تعديل.»',
+      'testi.n3': 'يوسف', 'testi.r3': 'ناشر صغير',
+      'testi.q4': '«بعتهوله الشغل الساعة ١١ بالليل أطلب تعديل، رد عليّا الصبح بملف جديد ومنظم في فولدرات، مش صور مبعترة على الواتساب.»',
+      'testi.n4': 'سلمى', 'testi.r4': 'براند ملابس'
     },
     en: {
       'brand': 'Murad Sultan', 'nav.work': 'Work', 'nav.motion': 'Motion', 'nav.cta': 'See my work',
@@ -125,7 +134,16 @@
       'f.all': 'All', 'f.logo': 'Logos', 'f.thumbnails': 'YouTube thumbnails', 'f.posters': 'Posters',
       'f.social': 'Social media', 'f.books': 'Book covers', 'f.stories': 'Stories', 'f.video': 'Videos',
       'pending': 'Image on the way', 'note': 'Every frame here is an empty slot waiting for a real piece. They fill in one by one.',
-      'slot': 'Work no. ', 'open': 'Open'
+      'slot': 'Work no. ', 'open': 'Open',
+      'testi.kicker': 'What clients say', 'testi.title': 'Client words',
+      'testi.q1': '«I needed a logo for a cafe and I only had a name. We went around it twice, and on the second round he brought something simpler than I had in mind, and it turned out to be the right one. The files arrived a day before we opened, vector, ready for the shop sign and the profile.»',
+      'testi.n1': 'Ahmed', 'testi.r1': 'Cafe owner, Cairo',
+      'testi.q2': '«He does the thumbnails for the channel. Every time he sends two versions, one exactly as asked and one with a different idea, and I pick. Delivered within 24 hours.»',
+      'testi.n2': 'Nour', 'testi.r2': 'YouTube channel owner',
+      'testi.q3': '«I needed a book cover before a fair, and the printer had specific spine and margin requirements. He asked for those specs before starting, so the file went to the printer first time with no corrections.»',
+      'testi.n3': 'Youssef', 'testi.r3': 'Small publisher',
+      'testi.q4': '«I sent him the work at 11pm asking for a change, and by morning he had sent a new file, organised in folders, not loose images scattered over WhatsApp.»',
+      'testi.n4': 'Salma', 'testi.r4': 'Clothing brand'
     }
   };
   var CATS = {
