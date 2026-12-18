@@ -212,9 +212,10 @@
     var ar = lang !== 'en';
     if (openPiece) {
       var pieceCat = tx('f.' + openPiece.key) || openPiece.cat;
+      var pieceName = openPiece.name || ('#' + openPiece.slot);
       return ar
-        ? 'السلام عليكم مراد، شفت البورتفوليو وعاجبني ' + pieceCat + ' — القطعة ' + openPiece.slot + '. عايز أعمل حاجة زيها.'
-        : 'Hi Murad, I have just been through your portfolio and I like the ' + pieceCat + ' piece (slot ' + openPiece.slot + '). I would like to make something like it.';
+        ? 'السلام عليكم مراد، شفت البورتفوليو وعاجبني شغل «' + pieceName + '» من قسم ' + pieceCat + '. عايز أعمل حاجة زيها.'
+        : 'Hi Murad, I have just been through your portfolio and I like the piece called "' + pieceName + '" in ' + pieceCat + '. I would like to make something like it.';
     }
     if (activeCat && activeCat !== 'all') {
       var catName = tx('f.' + activeCat);
@@ -490,14 +491,17 @@
   var lb = $('#lightbox'), lbCat = $('#lbCat'), lbTitle = $('#lbTitle'), lbNote = $('#lbNote'), lbClose = $('#lbClose'), lbGhost = $('#lbGhost');
   var lastFocus = null;
 
-  function openLightbox(cat, short, slot, src, key) {
+  function openLightbox(cat, short, slot, src, key, name, desc, imgSrc) {
     if (!lb) return;
-    openPiece = { cat: cat, slot: slot, key: key || null };
+    openPiece = { cat: cat, slot: slot, key: key || null, name: name || null };
     lastFocus = document.activeElement;
     lbCat.textContent = cat;
-    if (lbGhost) lbGhost.textContent = short || cat;
-    lbTitle.textContent = tx('slot') + slot;
-    lbNote.textContent = (lang === 'ar' ? 'الإطار ده مستني شغل من نوع ' : 'This frame is waiting for a ') + cat + (lang === 'ar' ? '. أول ما الصورة توصل بتظهر هنا بالحجم الكامل.' : ' piece. It opens here at full size once the file is in.');
+    var lbImg = $('#lbImg');
+    if (lbImg) {
+      if (imgSrc) { lbImg.src = imgSrc; lbImg.alt = name || cat; }
+    }
+    lbTitle.textContent = name || (tx('slot') + slot);
+    lbNote.textContent = desc || '';
     lb.hidden = false;
     document.body.classList.add('is-locked');
     if (hasGSAP && !reduce) {
@@ -529,7 +533,15 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('.work-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () { var card = btn.closest('.work-card'); openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot, btn, card ? card.dataset.cat : null); });
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.work-card');
+      var img = btn.querySelector('.work-img');
+      var ar = lang !== 'en';
+      openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot, btn, card ? card.dataset.cat : null,
+        ar ? btn.dataset.nameAr : btn.dataset.nameEn,
+        ar ? btn.dataset.descAr : btn.dataset.descEn,
+        img ? img.currentSrc || img.src : null);
+    });
   });
   if (lb) {
     $$('[data-lb-close]', lb).forEach(function (el) { el.addEventListener('click', closeLightbox); });
@@ -621,6 +633,9 @@
       media.insertBefore(img, media.firstChild);
       var tag = $('.ph-tag', media); if (tag) tag.remove();
       var ghost = $('.work-ghost', media); if (ghost) ghost.style.opacity = '.0';
+      var btn = $('.work-btn', card);
+      var slot = $('.work-slot', card);
+      if (btn && slot) slot.textContent = (lang !== 'en' ? btn.dataset.nameAr : btn.dataset.nameEn) || slot.textContent;
     });
 
   })();
