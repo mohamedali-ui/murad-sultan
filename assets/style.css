@@ -1066,3 +1066,7 @@ video.hero-machine{aspect-ratio:540/676;height:auto;object-fit:contain}
 html,body{overflow-x:clip}
 .hero{overflow:hidden}
 .hero-machine{max-width:none}
+
+/* keep the model credit clear of the fixed WhatsApp button */
+.footer-credit{padding-inline-end:76px}
+@media (max-width:640px){ .footer{padding-bottom:96px} .footer-credit{padding-inline-end:64px} }
