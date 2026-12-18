@@ -15,11 +15,14 @@ Static site. No build step: open `index.html` or serve the folder.
 - `assets/preview.png` — 1200x630 link preview.
 
 ## Hero camera clip
-`assets/teardown.mp4` — 1080x1352, 30 fps, 12.5 s, 1,842,423 bytes, no audio, H.264 (faststart).
-Slow full exploded view of the camera, one reassembly, then a flash at the lens mouth. The hero
-plays it muted and looped behind the copy at 92% opacity, with `.hero-scrim` darkening only the band
-behind the headline, tagline and button so the camera stays visible. `assets/teardown-poster.jpg`
-is the poster frame at the same resolution, so nothing downloads until the clip plays.
+`assets/teardown.mp4` — 1080x1352, 30 fps, 12.5 s, 1,871,304 bytes, no audio, H.264 (faststart).
+Full exploded view of the camera: the lens barrel opens along its axis into its real rings and
+elements, the body panels, top plate, hot shoe, viewfinder, grip, dials and rear panel separate
+outward with a stagger, then one reassembly and a flash at the lens mouth. The hero plays it muted
+and looped behind the copy at 92% opacity (0.9 on phones), with `.hero-scrim` darkening only the
+band behind the headline, tagline and button so the camera stays visible.
+`assets/teardown-poster.jpg` — 47,853 bytes, the poster frame at the same 1080x1352 resolution, so
+nothing downloads until the clip plays.
 
 The model is "Sony A7iii" by **me_blender** on Sketchfab
 (https://sketchfab.com/3d-models/sony-a7iii-8a7dc5f6ee384d1a9975000992c29b01), licence **CC BY 4.0**.
