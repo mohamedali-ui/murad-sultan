@@ -1044,7 +1044,7 @@ html{overflow-anchor:none}
 }
 .hero-inner{position:relative;z-index:2}
 @media (max-width:899px){
-  .hero-machine{width:126%;top:-10%;opacity:.26}
+  .hero-machine{width:126%;top:-10%;opacity:.36}
 }
 
 video.hero-machine{aspect-ratio:540/676;height:auto;object-fit:contain}
