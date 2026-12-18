@@ -25,8 +25,11 @@ band behind the headline, tagline and button so the camera stays visible.
 nothing downloads until the clip plays.
 
 The model is "Sony A7iii" by **me_blender** on Sketchfab
-(https://sketchfab.com/3d-models/sony-a7iii-8a7dc5f6ee384d1a9975000992c29b01), licence **CC BY 4.0**.
-Attribution is in the site footer and must stay there while the clip is on the page.
+(https://sketchfab.com/3d-models/sony-a7iii-8a7dc5f6ee384d1a9975000992c29b01), licence
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en). It was adapted and animated for
+this site: the mesh was split into its real parts and re-animated as the hero teardown clip.
+Attribution is in the site footer, linking the model and the licence, and must stay there while the
+clip is on the page.
 
 ## Adding the real work
 Every tile in `#workGrid` is a placeholder. To place a piece:
