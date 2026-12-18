@@ -49,3 +49,14 @@ the HTML; the English translation lives in `assets/main.js` under `I18N.en`
 (`testi.q1`…`testi.q4`, `testi.n1`…`testi.n4`, `testi.r1`…`testi.r4`).
 Nothing on the page labels them as samples — that is deliberate, so replace them
 before the site is used to win work.
+
+## Sample work images
+
+`assets/works/w00.jpg` … `w13.jpg` are **original compositions made for this site as stand-ins**,
+not Murad's portfolio and not anyone else's work. They exist so the grid reads as a designed
+exhibit before his files arrive.
+
+To swap in his real pieces: drop the new images into `assets/works/` using the same file names
+(`w00.jpg` … `w13.jpg`), and nothing else needs to change. The order maps to the grid:
+`w00`–`w01` logos, `w02`–`w03` YouTube thumbnails, `w04`–`w05` posters, `w06`–`w07` social,
+`w08`–`w09` book covers, `w10`–`w11` stories, `w12`–`w13` video. Square or 4:5 crops work best.
