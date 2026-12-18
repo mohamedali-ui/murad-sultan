@@ -894,38 +894,31 @@ body::after{
   .hm-chip,.ph-tag,.toast{backdrop-filter:none}
 }
 
-/* ------------------------------- the one object: CSS 3D form behind شغلي */
+/* ------------------------------- the one object: the M monogram in 3D */
 .work-head{position:relative}
 .obj3d{
   position:absolute;z-index:0;pointer-events:none;
-  inset-inline-start:3%;top:6%;
-  width:clamp(190px,21vw,290px);aspect-ratio:1;
-  perspective:900px;opacity:.6;
+  inset-inline-start:3%;top:2%;
+  width:clamp(200px,20vw,290px);aspect-ratio:1;
+  perspective:900px;opacity:.9;
 }
 .work-head > *:not(.obj3d){position:relative;z-index:1}
 .work-head .work-title{text-shadow:0 2px 40px rgba(4,6,20,.9)}
-.obj3d-core{
-  position:absolute;inset:0;transform-style:preserve-3d;
-  animation:objspin 26s linear infinite;
+.mono{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateY(-16deg)}
+.mono-l{
+  position:absolute;display:block;
+  font-family:var(--f-display);font-weight:800;
+  font-size:clamp(150px,15.5vw,225px);line-height:.8;letter-spacing:-.07em;
+  color:#0a0e28;
 }
-.obj3d-panel{
-  position:absolute;left:50%;top:50%;width:34%;height:52%;
-  margin:-26% 0 0 -17%;
-  border:1px solid rgba(170,240,255,.35);
-  background:linear-gradient(150deg,rgba(90,69,166,.55),rgba(34,182,232,.28) 55%,rgba(6,10,30,.15));
-  box-shadow:inset 0 0 24px rgba(140,225,255,.18),0 0 22px rgba(34,182,232,.12);
+.mono-l.l1{
+  background:linear-gradient(155deg,#ffffff 8%,#cfeeff 42%,#5fe3f5 78%,#2f8fd6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(95,227,245,.35));
 }
-.obj3d-ring{
-  position:absolute;left:50%;top:50%;border-radius:50%;
-  border:1px solid rgba(170,240,255,.28);
-}
-.obj3d-ring.r1{width:92%;height:92%;margin:-46% 0 0 -46%;transform:rotateX(72deg)}
-.obj3d-ring.r2{width:70%;height:70%;margin:-35% 0 0 -35%;transform:rotateX(72deg) rotateZ(28deg);border-color:rgba(170,240,255,.18)}
-@keyframes objspin{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
-.obj3d.is-off .obj3d-core{animation-play-state:paused}
-@media (max-width:999px){ .obj3d{width:min(46vw,190px);inset-inline-start:-6%;opacity:.55} }
-@media (prefers-reduced-motion:reduce){ .obj3d-core{animation:none;transform:rotateX(-12deg) rotateY(24deg)} }
-
+.mono-l.l2{transform:translateZ(-7px);color:#16204d}
+.mono-l.l3{transform:translateZ(-14px);color:#0c1334}
+@media (max-width:899px){ .obj3d{width:min(52vw,190px);inset-inline-start:0;opacity:.62} }
 /* sample work images inside the vitrines */
 .work-img{
   position:absolute;inset:0;width:100%;height:100%;

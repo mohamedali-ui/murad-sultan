@@ -640,27 +640,21 @@
     }
   })();
 
-  /* ------------------------------- the one object: CSS 3D form behind شغلي */
+  /* ------------------------------- the one object: the M monogram in 3D */
   (function initWorkObject() {
     var wrap = $('#workObj'), core = $('#workObjCore');
     if (!wrap || !core) return;
-    var panels = [];
-    for (var i = 0; i < 8; i++) {
-      var p = document.createElement('span');
-      p.className = 'obj3d-panel';
-      p.style.transform = 'rotateY(' + (i * 45) + 'deg) translateZ(72px)';
-      core.appendChild(p);
-      panels.push(p);
-    }
     if (!hasGSAP || reduce) return;
-    var tl = gsap.timeline({ repeat: -1, yoyo: true, defaults: { ease: 'sine.inOut' } });
-    tl.to(panels, { duration: 7, stagger: { each: 0.5, from: 'center' }, z: function (i) { return 34 + (i % 3) * 14; }, opacity: 0.75 });
+    var tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, defaults: { ease: 'sine.inOut' } });
+    tl.to(core, { rotateY: 18, scaleX: 1.06, duration: 2.6 }, 0)
+      .to(core, { rotateY: 0, scaleX: 1, duration: 2.2 }, 2.6)
+      .to(core, { rotateY: 344, duration: 4.4, ease: 'power2.inOut' }, 5.2)
+      .set(core, { rotateY: -16 }, 9.6)
+      .to(core, { rotateY: 0, duration: 1.6 }, 9.7)
+      .to({}, { duration: 1.0 }, 11.3);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          wrap.classList.toggle('is-off', !e.isIntersecting);
-          if (e.isIntersecting) tl.play(); else tl.pause();
-        });
+        es.forEach(function (e) { if (e.isIntersecting) tl.play(); else tl.pause(); });
       }, { threshold: 0.05 }).observe(wrap);
     }
   })();
