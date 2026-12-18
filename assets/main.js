@@ -114,28 +114,94 @@
       .add(heroIn(), 0.42);
   }
 
+  /* -------- opening sequence: photo+bubble -> fade -> montage -> page ------- */
+  var montage = $('#introMontage'), montageScreen = $('#introScreen');
+  var introTiles = [];
+  if (montageScreen) {
+    var mgrads = [
+      'linear-gradient(150deg,#3a2c75,#5a45a6)',
+      'linear-gradient(150deg,#1c78bf,#22b6e8)',
+      'linear-gradient(150deg,#402b75,#2f6fc4)',
+      'linear-gradient(150deg,#22b6e8,#5fe3f5)',
+      'linear-gradient(140deg,#5a45a6,#1c78bf)',
+      'linear-gradient(160deg,#8f74ff,#22b6e8)'
+    ];
+    for (var t = 0; t < 15; t++) {
+      var tile = document.createElement('span');
+      tile.className = 'tile';
+      tile.style.background = mgrads[t % mgrads.length];
+      montageScreen.appendChild(tile);
+      introTiles.push(tile);
+    }
+  }
+
+  var introTL = null;
+  var skipAllBtn = $('#skipAll');
+
+  function startOpening() {
+    document.body.classList.add('is-locked');
+    introTL = gsap.timeline({ delay: 0.1 });
+    introTL
+      .from('.intro-photo', { opacity: 0, scale: 1.03, duration: 0.95, ease: 'power2.out' }, 0)
+      .to('.bubble', { opacity: 1, duration: 0.28 }, 0.3)
+      .to('.bubble-en .ch', { opacity: 1, y: 0, duration: 0.26, stagger: 0.02, ease: 'power1.out' }, 0.38)
+      .to('.bubble-ar', { opacity: 1, duration: 0.5 }, '-=0.14')
+      .to('.arrow-path', { strokeDashoffset: 0, duration: 0.72, ease: 'power2.inOut' }, '-=0.3')
+      .to('.arrow-head', { strokeDashoffset: 0, duration: 0.3 }, '-=0.24')
+      .to('.intro-foot', { opacity: 1, duration: 0.4 }, 0.42)
+      .to('.intro-skipall', { opacity: 1, duration: 0.4 }, 0.42)
+      .to(['.bubble', '.intro-foot'], { opacity: 0, y: -18, duration: 0.45, ease: 'power2.in' }, 1.95)
+      .to('.intro-photo', { opacity: 0, scale: 0.94, filter: 'blur(7px)', duration: 1, ease: 'power2.inOut' }, 2.1)
+      .to('.bubble-arrow', { opacity: 0, duration: 0.6 }, 2.1)
+      .to('.intro-backdrop img', { opacity: 0.3, duration: 0.9 }, 2.15)
+      .to('.intro-skipall', { opacity: 0.35, duration: 0.4 }, 2.1)
+      .to(montage, { opacity: 1, duration: 0.3 }, 2.55)
+      .fromTo(introTiles,
+        {
+          opacity: 0, scale: 0.7,
+          x: function () { return (Math.random() * 2 - 1) * 190; },
+          y: function () { return (Math.random() * 2 - 1) * 140; },
+          rotate: function () { return (Math.random() * 2 - 1) * 40; }
+        },
+        { opacity: 1, scale: 1, x: 0, y: 0, rotate: 0, duration: 0.62, stagger: 0.022, ease: 'power3.out' }, 2.62)
+      .to('.intro-chips', { opacity: 1, duration: 0.4 }, 3.15)
+      .to('.intro-screen', { scale: 1.05, duration: 0.5, ease: 'power2.inOut' }, 3.3)
+      .to('.intro-chips', { opacity: 0, duration: 0.3 }, 3.7)
+      .to(introTiles, { opacity: 0, scale: 0.55, y: -26, duration: 0.5, stagger: 0.014, ease: 'power2.in' }, 3.72)
+      .to(montage, { opacity: 0, duration: 0.35 }, 3.82)
+      .to('.intro', { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, 3.95)
+      .add(heroIn(), 4.05)
+      .call(function () { intro.style.display = 'none'; });
+  }
+
+  function skipOpening() {
+    if (started) return;
+    started = true;
+    if (introTL) introTL.kill();
+    document.body.classList.remove('is-locked');
+    if (!hasGSAP) { if (intro) intro.style.display = 'none'; return; }
+    gsap.to(intro, {
+      opacity: 0, duration: 0.4, ease: 'power2.out',
+      onComplete: function () { intro.style.display = 'none'; }
+    });
+    heroIn();
+  }
+
   if (intro && noIntro) {
     finishIntro(true);
   } else if (intro) {
-    document.body.classList.add('is-locked');
     if (hasGSAP && !reduce) {
       gsap.set('.bubble', { opacity: 0 });
       gsap.set('.intro-foot', { opacity: 0 });
-      gsap.timeline({ delay: 0.12 })
-        .from('.intro-photo', { opacity: 0, scale: 1.04, duration: 1.05, ease: 'power2.out' }, 0)
-        .to('.bubble', { opacity: 1, duration: 0.3 }, 0.3)
-        .to('.bubble-en .ch', { opacity: 1, y: 0, duration: 0.28, stagger: 0.023, ease: 'power1.out' }, 0.4)
-        .to('.bubble-ar', { opacity: 1, duration: 0.55 }, '-=0.18')
-        .to('.arrow-path', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, '-=0.36')
-        .to('.arrow-head', { strokeDashoffset: 0, duration: 0.32 }, '-=0.28')
-        .to('.intro-foot', { opacity: 1, duration: 0.5 }, 0.46);
-      var autoTimer = setTimeout(function () { finishIntro(false); }, 3800);
-      var skip = $('#skipIntro');
-      if (skip) skip.addEventListener('click', function () { clearTimeout(autoTimer); finishIntro(false); });
+      gsap.set('.intro-skipall', { opacity: 0 });
+      startOpening();
+      if (skipAllBtn) skipAllBtn.addEventListener('click', function (e) { e.stopPropagation(); skipOpening(); });
+      intro.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && e.target.closest('.intro-skipall')) return;
+        skipOpening();
+      });
       document.addEventListener('keydown', function (e) {
-        if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') && !started) {
-          clearTimeout(autoTimer); finishIntro(false);
-        }
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skipOpening();
       });
     } else {
       finishIntro(true);
