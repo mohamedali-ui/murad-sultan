@@ -491,7 +491,7 @@
   var lb = $('#lightbox'), lbCat = $('#lbCat'), lbTitle = $('#lbTitle'), lbNote = $('#lbNote'), lbClose = $('#lbClose'), lbGhost = $('#lbGhost');
   var lastFocus = null;
 
-  function openLightbox(cat, short, slot) {
+  function openLightbox(cat, short, slot, src) {
     if (!lb) return;
     lastFocus = document.activeElement;
     lbCat.textContent = cat;
@@ -501,7 +501,22 @@
     lb.hidden = false;
     document.body.classList.add('is-locked');
     if (hasGSAP && !reduce) {
-      gsap.fromTo('.lightbox-panel', { opacity: 0, y: 22, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'power3.out' });
+      var panel = $('.lightbox-panel');
+      var from = null;
+      if (panel && src && src.getBoundingClientRect) {
+        var r = src.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+        if (r.width > 0 && pr.width > 0) {
+          from = {
+            x: (r.left + r.width / 2) - (pr.left + pr.width / 2),
+            y: (r.top + r.height / 2) - (pr.top + pr.height / 2),
+            scaleX: Math.max(0.08, r.width / pr.width),
+            scaleY: Math.max(0.08, r.height / pr.height),
+            opacity: 0.25
+          };
+        }
+      }
+      if (from) gsap.fromTo(panel, from, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: 0.62, ease: 'power3.out' });
+      else gsap.fromTo('.lightbox-panel', { opacity: 0, y: 22, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'power3.out' });
       gsap.fromTo('.lightbox-backdrop', { opacity: 0 }, { opacity: 1, duration: 0.32 });
     }
     if (lbClose) lbClose.focus();
@@ -513,7 +528,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('.work-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () { openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot); });
+    btn.addEventListener('click', function () { openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot, btn); });
   });
   if (lb) {
     $$('[data-lb-close]', lb).forEach(function (el) { el.addEventListener('click', closeLightbox); });
