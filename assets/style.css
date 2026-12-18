@@ -1006,6 +1006,3 @@ body::after{
 /* keep the hero geometry stable when a webfont swaps in */
 html{overflow-anchor:none}
 
-/* the hero's decorative layer must never move the page or be blamed for a shift */
-.hero-bg{contain:strict;height:100%}
-.hero{contain:layout paint}
