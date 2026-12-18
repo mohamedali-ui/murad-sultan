@@ -42,9 +42,9 @@
   --grad-accent:linear-gradient(112deg,#22b6e8 0%,#5fe3f5 100%);
   --grad-ring:conic-gradient(from 210deg,#8f74ff 0%,#3a2c75 22%,#1c78bf 55%,#22b6e8 78%,#5fe3f5 90%,#8f74ff 100%);
 
-  --f-display:'Syne','Cairo',system-ui,sans-serif;
-  --f-body:'Cairo','Syne',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-ar:'Cairo','Segoe UI',system-ui,sans-serif;
+  --f-display:'Syne','Syne Fallback','Cairo','SG Fallback',system-ui,sans-serif;
+  --f-body:'Cairo','SG Fallback','Syne','Syne Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ar:'Cairo','SG Fallback','Segoe UI',system-ui,sans-serif;
 
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
