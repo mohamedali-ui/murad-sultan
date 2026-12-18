@@ -986,3 +986,13 @@ body::after{
   linear-gradient(150deg,#141a3a,#0a0d24 70%)}
 .work-img{opacity:0;transition:opacity .45s ease}
 .work-img.is-loaded{opacity:1}
+
+/* the machine on phones: a video that must not look like one — no frame, no controls, edges melted into the page */
+.work-machine-loop{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  display:none;border:0;outline:0;background:transparent;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,rgba(0,0,0,0) 100%);
+}
+.work-machine.is-video .work-machine-loop{display:block}
+.work-machine.is-video .work-machine-poster{opacity:0}

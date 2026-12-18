@@ -598,7 +598,7 @@
       if (!media) return;
       var img = document.createElement('img');
       img.className = 'work-img';
-      img.src = 'assets/works/w' + (i < 10 ? '0' + i : i) + '.jpg';
+      img.src = 'assets/works/w' + (i < 10 ? '0' + i : i) + '.webp';
       img.alt = '';
       img.loading = i < 6 ? 'eager' : 'lazy';
       img.decoding = 'async';
