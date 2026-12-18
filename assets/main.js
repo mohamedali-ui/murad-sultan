@@ -600,8 +600,10 @@
       img.className = 'work-img';
       img.src = 'assets/works/w' + (i < 10 ? '0' + i : i) + '.jpg';
       img.alt = '';
-      img.loading = 'lazy';
+      img.loading = i < 6 ? 'eager' : 'lazy';
       img.decoding = 'async';
+      img.addEventListener('load', function(){ img.classList.add('is-loaded'); });
+      if (img.complete) img.classList.add('is-loaded');
       media.insertBefore(img, media.firstChild);
       var tag = $('.ph-tag', media); if (tag) tag.remove();
       var ghost = $('.work-ghost', media); if (ghost) ghost.style.opacity = '.0';
