@@ -1061,6 +1061,8 @@ video.hero-machine{aspect-ratio:540/676;height:auto;object-fit:contain}
   }
 }
 .footer-credit{display:block;margin-top:6px;font-size:11px;letter-spacing:.04em;opacity:.42}
+.footer-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.35)}
+.footer-credit a:hover,.footer-credit a:focus-visible{opacity:.85;text-decoration-color:currentColor}
 html,body{overflow-x:clip}
 .hero{overflow:hidden}
 .hero-machine{max-width:none}
