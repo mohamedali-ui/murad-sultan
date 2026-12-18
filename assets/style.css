@@ -1022,3 +1022,8 @@ html{overflow-anchor:none}
   src:local('Arial'),local('Helvetica Neue'),local('Liberation Sans');
   size-adjust:96.5%;ascent-override:96%;descent-override:25%;line-gap-override:0%;
 }
+
+/* the loop is square: keep the box square so nothing is letterboxed */
+.work-machine{aspect-ratio:1/1}
+.work-machine-loop,.work-machine-poster{aspect-ratio:1/1;object-fit:contain}
+@media (max-width:899px){ .work-machine{width:min(94%,420px);margin-inline:auto} }

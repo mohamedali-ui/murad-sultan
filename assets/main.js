@@ -268,6 +268,9 @@
     return tl;
   }
 
+  /* safety unlock: the page must never stay scroll-locked */
+  setTimeout(function(){ document.body.classList.remove('is-locked'); }, 9000);
+
   function finishIntro(instant) {
     if (started) return;
     started = true;
