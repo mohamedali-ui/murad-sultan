@@ -252,7 +252,8 @@
     setTimeout(function () { sound.whoosh(0.2); }, 820);
     gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
+    tl.fromTo('.hero-name', { opacity: 0, filter: 'blur(18px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1.9, ease: 'power2.out' }, 0)
+      .from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
       .from('.hero-role', { opacity: 0, y: 16, duration: 0.8 }, 0.16)
       .from('.hero-tag', { opacity: 0, y: 16, duration: 0.8 }, 0.24)
       .from('.portrait', { opacity: 0, scale: 0.86, duration: 1, ease: 'power3.out' }, 0.22)
