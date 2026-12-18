@@ -1037,17 +1037,29 @@ html{overflow-anchor:none}
 .hero-machine{
   position:absolute;z-index:0;pointer-events:none;user-select:none;
   top:-30%;left:50%;transform:translateX(-50%);
-  width:min(118%,820px);height:auto;
-  opacity:.44;filter:saturate(.92) contrast(.94) brightness(.84) blur(.3px);
+  width:min(96%,720px);height:auto;
+  opacity:.92;filter:saturate(1.02) contrast(1.02) blur(.2px);
   -webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
   mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
 }
 .hero-inner{position:relative;z-index:2}
 @media (max-width:899px){
-  .hero-machine{width:126%;top:-10%;opacity:.36}
+  .hero-machine{width:106%;top:-5%;opacity:.9}
 }
 
 video.hero-machine{aspect-ratio:540/676;height:auto;object-fit:contain}
+/* darkness only where the copy sits, so the camera reads clearly outside that band */
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 50% 50%, rgba(6,10,26,.88) 0%, rgba(6,10,26,.80) 42%, rgba(6,10,26,.34) 72%, rgba(6,10,26,0) 100%),
+    linear-gradient(180deg, rgba(6,10,26,.55) 0%, rgba(6,10,26,0) 26%);
+}
+@media (max-width:899px){
+  .hero-scrim{background:
+    radial-gradient(76% 34% at 50% 52%, rgba(6,10,26,.90) 0%, rgba(6,10,26,.82) 46%, rgba(6,10,26,.30) 76%, rgba(6,10,26,0) 100%),
+    linear-gradient(180deg, rgba(6,10,26,.50) 0%, rgba(6,10,26,0) 30%);
+  }
+}
 .footer-credit{display:block;margin-top:6px;font-size:11px;letter-spacing:.04em;opacity:.42}
 html,body{overflow-x:clip}
 .hero{overflow:hidden}
