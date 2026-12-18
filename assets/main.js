@@ -28,6 +28,171 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600);
   }
 
+
+  /* ------------------------------------------------------------------ sound */
+  var sound = (function () {
+    var ctx = null, bedGain = null, bed = null, whooshBuf = null, started = false, failed = false;
+    var KEY = 'ms-sound';
+    var muted = false;
+    try { muted = localStorage.getItem(KEY) === '0'; } catch (e) {}
+    var btn = $('#soundToggle');
+
+    function supported() { return !!(window.AudioContext || window.webkitAudioContext); }
+    function paint() {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      btn.setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت');
+    }
+    function level() { return muted ? 0 : 0.055; }
+    function load(url) {
+      return fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+        return new Promise(function (res, rej) { ctx.decodeAudioData(b, res, rej); });
+      });
+    }
+    function start() {
+      if (started || failed || reduce || !supported()) return;
+      started = true;
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        bedGain = ctx.createGain();
+        bedGain.gain.value = level();
+        bedGain.connect(ctx.destination);
+        load('assets/ambient.mp3').then(function (buf) {
+          bed = ctx.createBufferSource();
+          bed.buffer = buf; bed.loop = true;
+          bed.connect(bedGain); bed.start(0);
+        }).catch(function () {});
+        load('assets/whoosh.mp3').then(function (buf) { whooshBuf = buf; }).catch(function () {});
+        if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      } catch (e) { failed = true; }
+    }
+    function whoosh(v) {
+      if (!ctx || !whooshBuf || muted || failed) return;
+      try {
+        var s = ctx.createBufferSource(); s.buffer = whooshBuf;
+        var g = ctx.createGain(); g.gain.value = (typeof v === 'number' ? v : 0.28);
+        s.connect(g); g.connect(ctx.destination); s.start(0);
+      } catch (e) {}
+    }
+    function toggle() {
+      muted = !muted;
+      try { localStorage.setItem(KEY, muted ? '0' : '1'); } catch (e) {}
+      if (bedGain && ctx) {
+        try { bedGain.gain.setTargetAtTime(level(), ctx.currentTime, 0.25); } catch (e) {}
+      }
+      if (!muted) start();
+      paint();
+    }
+    if (btn) {
+      btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+      paint();
+      if (reduce) btn.style.display = 'none';
+    }
+    var kick = function () {
+      start();
+      document.removeEventListener('pointerdown', kick);
+      document.removeEventListener('keydown', kick);
+    };
+    document.addEventListener('pointerdown', kick);
+    document.addEventListener('keydown', kick);
+    return { start: start, whoosh: whoosh };
+  })();
+
+
+  /* ------------------------------------------------------------------- i18n */
+  var I18N = {
+    ar: {
+      'brand': 'مراد سلطان', 'nav.work': 'شغلي', 'nav.motion': 'الحركة', 'nav.cta': 'شوف شغلي',
+      'hero.role': 'Graphic Design', 'hero.tag': 'Design That Stops The Scroll', 'hero.cta': 'شوف شغلي',
+      'work.kicker': 'Portfolio', 'work.title': 'شغلي', 'work.sub': 'اختار نوع الشغل اللي تحب تشوفه',
+      'morph.chip': 'اسحب لتفكيك الشاشة', 'morph.line': 'كل تصميم بيتفكّك لطبقات',
+      'tl.start': 'البداية', 'tl.end': 'النهاية', 'intro.enter': 'دخول', 'intro.skip': 'تخطي',
+      'intro.name': 'مراد سلطان', 'intro.sub': 'Murad Sultan · Graphic Design',
+      'wa.label': 'كلّمني واتساب', 'footer.name': 'مراد سلطان — Murad Sultan', 'footer.role': 'Graphic Design',
+      'f.all': 'الكل', 'f.logo': 'لوجوهات', 'f.thumbnails': 'صور مصغرة يوتيوب', 'f.posters': 'بوسترات',
+      'f.social': 'سوشيال ميديا', 'f.books': 'أغلفة كتب', 'f.stories': 'ستوريز', 'f.video': 'فيديوهات',
+      'pending': 'الصورة في الطريق', 'note': 'كل إطار هنا فاضي ومستني شغل حقيقي. أول ما الصور توصل بتتحط مكانه واحدة واحدة.',
+      'slot': 'شغل رقم ', 'open': 'فتح'
+    },
+    en: {
+      'brand': 'Murad Sultan', 'nav.work': 'Work', 'nav.motion': 'Motion', 'nav.cta': 'See my work',
+      'hero.role': 'Graphic Design', 'hero.tag': 'Design That Stops The Scroll', 'hero.cta': 'See my work',
+      'work.kicker': 'Portfolio', 'work.title': 'My work', 'work.sub': 'Pick a category to look at',
+      'morph.chip': 'Scroll to take the screen apart', 'morph.line': 'Every design comes apart into layers',
+      'tl.start': 'Start', 'tl.end': 'End', 'intro.enter': 'Enter', 'intro.skip': 'Skip',
+      'intro.name': 'Murad Sultan', 'intro.sub': 'Murad Sultan · Graphic Design',
+      'wa.label': 'WhatsApp me', 'footer.name': 'Murad Sultan — Graphic Design', 'footer.role': 'Graphic Design',
+      'f.all': 'All', 'f.logo': 'Logos', 'f.thumbnails': 'YouTube thumbnails', 'f.posters': 'Posters',
+      'f.social': 'Social media', 'f.books': 'Book covers', 'f.stories': 'Stories', 'f.video': 'Videos',
+      'pending': 'Image on the way', 'note': 'Every frame here is an empty slot waiting for a real piece. They fill in one by one.',
+      'slot': 'Work no. ', 'open': 'Open'
+    }
+  };
+  var CATS = {
+    logo: { ar: 'لوجوهات', en: 'Logos', short: { ar: 'لوجو', en: 'Logo' } },
+    thumbnails: { ar: 'صور مصغرة يوتيوب', en: 'YouTube thumbnails', short: { ar: 'يوتيوب', en: 'YouTube' } },
+    posters: { ar: 'بوسترات', en: 'Posters', short: { ar: 'بوستر', en: 'Poster' } },
+    social: { ar: 'سوشيال ميديا', en: 'Social media', short: { ar: 'سوشيال', en: 'Social' } },
+    books: { ar: 'أغلفة كتب', en: 'Book covers', short: { ar: 'غلاف', en: 'Book' } },
+    stories: { ar: 'ستوريز', en: 'Stories', short: { ar: 'ستوري', en: 'Story' } },
+    video: { ar: 'فيديوهات', en: 'Videos', short: { ar: 'فيديو', en: 'Video' } }
+  };
+  var STAGES = {
+    ar: ['٠١ — التجميع', '٠٢ — التفكيك', '٠٣ — التسمية', '٠٤ — إعادة البناء'],
+    en: ['01 — Assemble', '02 — Separate', '03 — Label', '04 — Rebuild']
+  };
+  var lang = 'ar';
+  try { lang = localStorage.getItem('ms-lang') || 'ar'; } catch (e) {}
+  var stageLabels = STAGES[lang];
+
+  function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
+
+  function applyLang(next) {
+    lang = next;
+    try { localStorage.setItem('ms-lang', lang); } catch (e) {}
+    doc.lang = lang;
+    doc.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    stageLabels = STAGES[lang];
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    $$('.work-card').forEach(function (card) {
+      var key = card.getAttribute('data-cat');
+      var c = CATS[key]; if (!c) return;
+      var btn = $('.work-btn', card);
+      var catEl = $('.work-cat', card);
+      var ghost = $('.work-ghost', card);
+      var tag = $('.ph-tag', card);
+      if (catEl) catEl.textContent = c[lang];
+      if (ghost) ghost.textContent = c.short[lang];
+      if (tag) tag.textContent = t('pending');
+      if (btn) { btn.setAttribute('data-cat', c[lang]); btn.setAttribute('data-short', c.short[lang]); }
+    });
+    var note = $('.grid-note');
+    if (note) {
+      var tag2 = $('.ph-tag', note);
+      if (tag2) tag2.textContent = t('pending');
+      $$('span, p', note).forEach(function () {});
+      var txt = note.lastChild;
+      if (txt && txt.nodeType === 3) txt.textContent = ' ' + t('note');
+    }
+    if (waBtn) waBtn.setAttribute('aria-label', t('wa.label'));
+    $$('.langswitch button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-lang') === lang); });
+    if (hasST) ScrollTrigger.refresh();
+  }
+
+  var langSwitch = $('#langSwitch');
+  if (langSwitch) {
+    $$('button', langSwitch).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-lang') === lang) return;
+        applyLang(b.getAttribute('data-lang'));
+        sound.whoosh(0.12);
+      });
+    });
+  }
+
   /* -------------------------------------------------------------- nav/progress */
   var nav = $('#nav'), progressBar = $('#progressBar'), waBtn = $('#waButton');
   var WA_NUMBER = '201120687756'; /* international form, digits only */
@@ -43,6 +208,7 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  applyLang(lang);
 
   /* ------------------------------------------------------------- whatsapp */
   function openWhatsApp() {
@@ -81,13 +247,16 @@
 
   function heroIn() {
     if (!hasGSAP) return;
-    gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta', { opacity: 1 });
+    sound.start();
+    sound.whoosh(0.3);
+    setTimeout(function () { sound.whoosh(0.2); }, 820);
+    gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
       .from('.hero-role', { opacity: 0, y: 16, duration: 0.8 }, 0.16)
       .from('.hero-tag', { opacity: 0, y: 16, duration: 0.8 }, 0.24)
       .from('.portrait', { opacity: 0, scale: 0.86, duration: 1, ease: 'power3.out' }, 0.22)
-      .from('.cta', { opacity: 0, y: 18, duration: 0.8 }, 0.34);
+      .from('.cta-wrap', { opacity: 0, y: 18, duration: 0.8 }, 0.34);
     return tl;
   }
 
@@ -98,8 +267,8 @@
     if (!intro) { heroIn(); return; }
     if (instant || !hasGSAP) {
       intro.style.display = 'none';
-      if (hasGSAP) gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta', { opacity: 1 });
-      else $$('.hero-name, .hero-role, .hero-tag, .portrait, .cta').forEach(function (el) { el.style.opacity = 1; });
+      if (hasGSAP) gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
+      else $$('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap').forEach(function (el) { el.style.opacity = 1; });
       return;
     }
     var out = gsap.timeline({
@@ -212,6 +381,9 @@
 
   /* ------------------------------------------------------------ active nav */
   var navLinks = $$('.nav-links a');
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () { sound.whoosh(0.12); });
+  });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -292,6 +464,7 @@
       filters.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       applyFilter(btn.dataset.filter);
+      sound.whoosh(0.14);
     });
   });
 
@@ -304,8 +477,8 @@
     lastFocus = document.activeElement;
     lbCat.textContent = cat;
     if (lbGhost) lbGhost.textContent = short || cat;
-    lbTitle.textContent = 'شغل رقم ' + slot;
-    lbNote.textContent = 'الإطار ده مستني شغل من نوع ' + cat + '. أول ما الصورة توصل بتظهر هنا بالحجم الكامل.';
+    lbTitle.textContent = t('slot') + slot;
+    lbNote.textContent = (lang === 'ar' ? 'الإطار ده مستني شغل من نوع ' : 'This frame is waiting for a ') + cat + (lang === 'ar' ? '. أول ما الصورة توصل بتظهر هنا بالحجم الكامل.' : ' piece. It opens here at full size once the file is in.');
     lb.hidden = false;
     document.body.classList.add('is-locked');
     if (hasGSAP && !reduce) {
@@ -371,6 +544,79 @@
     });
   }
 
+
+  /* ------------------------------------------- hero motif + cta mechanism */
+  (function initHeroMotif() {
+    var hm = $('#heroMotif'), scr = $('#hmScreen'), cm = $('#ctaMotif');
+    if (!hasGSAP || reduce) return;
+    var grads = [
+      'linear-gradient(150deg,#3a2c75,#5a45a6)',
+      'linear-gradient(150deg,#1c78bf,#22b6e8)',
+      'linear-gradient(150deg,#402b75,#2f6fc4)',
+      'linear-gradient(150deg,#22b6e8,#5fe3f5)',
+      'linear-gradient(140deg,#5a45a6,#1c78bf)',
+      'linear-gradient(160deg,#8f74ff,#22b6e8)'
+    ];
+    var timelines = [];
+    var build = function () {
+      if (hm && scr && !scr.childElementCount) {
+        var tiles = [];
+        for (var i = 0; i < 15; i++) {
+          var el = document.createElement('span');
+          el.className = 'tile';
+          el.style.background = grads[i % grads.length];
+          scr.appendChild(el);
+          tiles.push(el);
+        }
+        var chips = $$('.hm-chip', hm);
+        var tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8, defaults: { ease: 'power2.inOut' } });
+        tl.to(tiles, {
+            duration: 1.5, stagger: { each: 0.03, from: 'random' },
+            x: function () { return (Math.random() * 2 - 1) * 44; },
+            y: function () { return (Math.random() * 2 - 1) * 32; },
+            z: function () { return Math.random() * 90; },
+            rotate: function () { return (Math.random() * 2 - 1) * 15; },
+            scale: 0.84
+          }, 0.6)
+          .to(chips, { opacity: 1, duration: 0.4, stagger: 0.15 }, 1.0)
+          .to(tiles, { x: 0, y: 0, z: 0, rotate: 0, scale: 1, duration: 1.4, stagger: { each: 0.025, from: 'center' } }, 3.0)
+          .to(chips, { opacity: 0, duration: 0.3 }, 3.2)
+          .to(scr, { rotate: 7, scale: 1.05, duration: 1.8, ease: 'power2.inOut' }, 4.9)
+          .to(scr, { rotate: 0, scale: 1, duration: 1.8, ease: 'power2.inOut' }, 7.0);
+        timelines.push(tl);
+      }
+      if (cm && !cm.childElementCount) {
+        var n = 7, pieces = [];
+        for (var k = 0; k < n; k++) {
+          var piece = document.createElement('span');
+          piece.style.left = (k * (100 / n)) + '%';
+          piece.style.width = 'calc(' + (100 / n) + '% - 8px)';
+          cm.appendChild(piece);
+          pieces.push(piece);
+        }
+        var tl2 = gsap.timeline({ repeat: -1, repeatDelay: 0.9, defaults: { ease: 'power2.inOut' } });
+        tl2.to(pieces, {
+            duration: 1.4, stagger: { each: 0.05, from: 'center' },
+            x: function (i) { return (i - 3) * 10; },
+            y: function (i) { return Math.sin(i * 1.7) * 14; },
+            rotate: function (i) { return (i % 2 ? 1 : -1) * 9; },
+            scaleY: 0.7
+          }, 0.9)
+          .to(pieces, { x: 0, y: 0, rotate: 0, scaleY: 1, duration: 1.3, stagger: { each: 0.04, from: 'edges' } }, 2.8);
+        timelines.push(tl2);
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            timelines.forEach(function (t) { if (e.isIntersecting) t.play(); else t.pause(); });
+          });
+        }, { threshold: 0.05 }).observe($('.hero'));
+      }
+    };
+    if (window.requestIdleCallback) requestIdleCallback(build, { timeout: 1500 });
+    else setTimeout(build, 350);
+  })();
+
   /* ============================================================== MORPH ==== */
   (function initMorph() {
     var screenEl = $('#laptopScreen');
@@ -399,7 +645,6 @@
 
     var tags = $$('.tag');
     var tlFill = $('#tlFill'), tlMarker = $('#tlMarker'), tlStage = $('#tlStage'), cue = $('#cue');
-    var stages = ['٠١ — التجميع', '٠٢ — التفكيك', '٠٣ — التسمية', '٠٤ — إعادة البناء'];
     var narrow = window.matchMedia('(max-width: 760px)').matches;
 
     var tl = gsap.timeline({
@@ -418,11 +663,16 @@
           if (tlMarker) tlMarker.style.left = (p * 100).toFixed(2) + '%';
           if (tlStage) {
             var idx = p < 0.18 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
-            if (tlStage.textContent !== stages[idx]) tlStage.textContent = stages[idx];
+            if (tlStage.textContent !== stageLabels[idx]) tlStage.textContent = stageLabels[idx];
           }
         }
       }
     });
+
+    if (hasST) {
+      ScrollTrigger.create({ trigger: '.morph', start: 'top 60%', once: true, onEnter: function () { sound.whoosh(0.2); } });
+      ScrollTrigger.create({ trigger: '#work', start: 'top 70%', once: true, onEnter: function () { sound.whoosh(0.18); } });
+    }
 
     tl.fromTo('#laptop',
       { rotateX: 15, rotateY: -11, scale: 0.9, y: 26 },
