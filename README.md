@@ -14,6 +14,16 @@ Static site. No build step: open `index.html` or serve the folder.
 - `assets/murad-portrait-720.jpg` — 720px copy for phones.
 - `assets/preview.png` — 1200x630 link preview.
 
+## Hero camera clip
+`assets/teardown.mp4` — 540x676, 30 fps, 10.0 s, 530,477 bytes, no audio, H.264 (faststart).
+The hero plays it muted and looped behind the copy, faded and masked so the heading, tagline and
+button stay readable; the phone breakpoint drops it to 26% opacity. `assets/teardown-poster.jpg`
+is the poster frame, so nothing downloads until the clip plays.
+
+The model is "Sony A7iii" by **me_blender** on Sketchfab
+(https://sketchfab.com/3d-models/sony-a7iii-8a7dc5f6ee384d1a9975000992c29b01), licence **CC BY 4.0**.
+Attribution is in the site footer and must stay there while the clip is on the page.
+
 ## Adding the real work
 Every tile in `#workGrid` is a placeholder. To place a piece:
 
