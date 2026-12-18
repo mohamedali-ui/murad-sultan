@@ -1010,3 +1010,15 @@ html{overflow-anchor:none}
 /* the hero's decorative layer is pinned to the viewport, so text reflow can never move it */
 .hero-bg{top:0;left:0;right:0;bottom:auto;height:100svh}
 .hero-bg .grid-lines,.hero-bg .glow{position:absolute}
+
+/* measured, not guessed: fallback metrics taken from the live font at 100px */
+@font-face{
+  font-family:'SG Fallback';
+  src:local('Arial'),local('Helvetica Neue'),local('Liberation Sans');
+  size-adjust:101.7%;ascent-override:98.4%;descent-override:27.3%;line-gap-override:0%;
+}
+@font-face{
+  font-family:'Syne Fallback';
+  src:local('Arial'),local('Helvetica Neue'),local('Liberation Sans');
+  size-adjust:96.5%;ascent-override:96%;descent-override:25%;line-gap-override:0%;
+}
