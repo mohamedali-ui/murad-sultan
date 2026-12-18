@@ -278,8 +278,27 @@
     });
   }
 
+  function showHero() {
+    document.documentElement.classList.remove('is-anim');
+    if (typeof gsap !== 'undefined') {
+      gsap.set('.hero-name, .hero-name .word, .hero-role, .hero-tag, .portrait, .cta-wrap',
+        { clearProps: 'transform', opacity: 1 });
+    } else {
+      $$('.hero-name, .hero-name .word, .hero-role, .hero-tag, .portrait, .cta-wrap').forEach(function (el) {
+        el.style.opacity = '1'; el.style.transform = 'none';
+      });
+    }
+  }
+  /* hard fallback: the name is readable two seconds in, whatever the timeline does */
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains('is-anim')) return;
+    showHero();
+  }, 2000);
+  setTimeout(showHero, 9000);
+
   function heroIn() {
-    if (!hasGSAP) return;
+    if (!hasGSAP) { showHero(); return; }
+    document.documentElement.classList.add('is-anim');
     gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)

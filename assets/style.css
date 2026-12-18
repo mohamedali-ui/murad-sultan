@@ -700,7 +700,9 @@ body::after{
    ========================================================================== */
 .js [data-reveal]{opacity:0;transform:translateY(24px)}
 .js [data-reveal].is-in{opacity:1;transform:none}
-.js .hero-name,.js .hero-role,.js .hero-tag,.js .portrait,.js .cta-wrap{opacity:0}
+.js .hero-name,.js .hero-role,.js .hero-tag,.js .portrait,.js .cta-wrap{opacity:1}
+/* only hidden once the animation has actually started */
+.js.is-anim .hero-name,.js.is-anim .hero-role,.js.is-anim .hero-tag,.js.is-anim .portrait,.js.is-anim .cta-wrap{opacity:0}
 
 /* ==========================================================================
    REDUCED MOTION
@@ -948,13 +950,13 @@ body::after{
 .work-head{position:relative}
 .work-machine{
   position:absolute;z-index:0;pointer-events:none;
-  inset-inline-end:0;top:-2%;
+  inset-inline-end:0;top:-9%;
   width:clamp(200px,22vw,300px);aspect-ratio:16/11;
   opacity:.92;
 }
 .work-machine canvas{display:block;width:100%;height:100%}
 @media (max-width:899px){
-  .work-machine{width:min(84vw,340px);inset-inline-end:-6%;top:-8%;opacity:1}
+  .work-machine{width:min(94%,420px);inset-inline-end:auto;inset-inline-start:50%;transform:translateX(-50%);top:-16%;opacity:1}
 }
 
 /* filters: a real scroller on phones, with a fade at both edges */
@@ -1030,3 +1032,21 @@ html{overflow-anchor:none}
 
 .lightbox-img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:6px}
 .lightbox-media{background:none;border:0;padding:0}
+
+/* the machine as depth in the hero: high, large, faded into the background, never in the way */
+.hero-machine{
+  position:absolute;z-index:0;pointer-events:none;user-select:none;
+  top:-14%;left:50%;transform:translateX(-50%);
+  width:min(132%,900px);height:auto;
+  opacity:.5;filter:saturate(.92) contrast(.94) blur(.4px);
+  -webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
+  mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
+}
+.hero-inner{position:relative;z-index:2}
+@media (max-width:899px){
+  .hero-machine{width:140%;top:-6%;opacity:.32}
+}
+
+html,body{overflow-x:clip}
+.hero{overflow:hidden}
+.hero-machine{max-width:none}
