@@ -31,7 +31,7 @@
 
   /* ------------------------------------------------------------------ sound */
   var sound = (function () {
-    var ctx = null, bedGain = null, bed = null, whooshBuf = null, started = false, failed = false;
+    var ctx = null, bedGain = null, tickBuf = null, whooshBuf = null, started = false, failed = false, lastTick = 0, acc = 0;
     var KEY = 'ms-sound';
     var muted = false;
     try { muted = localStorage.getItem(KEY) === '0'; } catch (e) {}
@@ -57,14 +57,22 @@
         bedGain = ctx.createGain();
         bedGain.gain.value = level();
         bedGain.connect(ctx.destination);
-        load('assets/ambient.mp3').then(function (buf) {
-          bed = ctx.createBufferSource();
-          bed.buffer = buf; bed.loop = true;
-          bed.connect(bedGain); bed.start(0);
-        }).catch(function () {});
+        load('assets/tick.mp3').then(function (buf) { tickBuf = buf; }).catch(function () {});
         load('assets/whoosh.mp3').then(function (buf) { whooshBuf = buf; }).catch(function () {});
         if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       } catch (e) { failed = true; }
+    }
+    function tick(rate) {
+      if (!ctx || !tickBuf || failed || muted) return;
+      var now = ctx.currentTime;
+      if (now - lastTick < 0.055) return;
+      lastTick = now;
+      try {
+        var s2 = ctx.createBufferSource(); s2.buffer = tickBuf;
+        s2.playbackRate.value = 0.94 + Math.random() * 0.14;
+        var g = ctx.createGain(); g.gain.value = (typeof rate === 'number' ? rate : 0.055);
+        s2.connect(g); g.connect(ctx.destination); s2.start(0);
+      } catch (e) {}
     }
     function whoosh(v) {
       if (!ctx || !whooshBuf || muted || failed) return;
@@ -95,7 +103,7 @@
     };
     document.addEventListener('pointerdown', kick);
     document.addEventListener('keydown', kick);
-    return { start: start, whoosh: whoosh };
+    return { start: start, whoosh: whoosh, tick: tick };
   })();
 
 
@@ -113,6 +121,7 @@
       'f.social': 'سوشيال ميديا', 'f.books': 'أغلفة كتب', 'f.stories': 'ستوريز', 'f.video': 'فيديوهات',
       'pending': 'الصورة في الطريق', 'note': 'كل إطار هنا فاضي ومستني شغل حقيقي. أول ما الصور توصل بتتحط مكانه واحدة واحدة.',
       'slot': 'شغل رقم ', 'open': 'فتح',
+      'hstrip.kicker': 'الفهرس', 'hstrip.title': 'سبعة أبواب للشغل', 'hstrip.hint': 'اتفرج على الأبواب بالعرض', 'hstrip.meta': '٢ شغل',
       'testi.kicker': 'كلام عن الشغل', 'testi.title': 'كلام العملاء',
       'testi.q1': '«طلبت لوجو لمقهى وكان عندي اسم بس. قعدنا نلف حواليه مرتين، وفي التانية جاب حاجة أبسط من اللي كنت متخيلها وطلعت هي الصح. الملفات وصلت قبل الافتتاح بيوم، فيكتور وجاهزة للوحة المحل والبروفايل.»',
       'testi.n1': 'أحمد', 'testi.r1': 'صاحب مقهى، القاهرة',
@@ -135,6 +144,7 @@
       'f.social': 'Social media', 'f.books': 'Book covers', 'f.stories': 'Stories', 'f.video': 'Videos',
       'pending': 'Image on the way', 'note': 'Every frame here is an empty slot waiting for a real piece. They fill in one by one.',
       'slot': 'Work no. ', 'open': 'Open',
+      'hstrip.kicker': 'Index', 'hstrip.title': 'Seven doors into the work', 'hstrip.hint': 'Scroll sideways through them', 'hstrip.meta': '2 pieces',
       'testi.kicker': 'What clients say', 'testi.title': 'Client words',
       'testi.q1': '«I needed a logo for a cafe and I only had a name. We went around it twice, and on the second round he brought something simpler than I had in mind, and it turned out to be the right one. The files arrived a day before we opened, vector, ready for the shop sign and the profile.»',
       'testi.n1': 'Ahmed', 'testi.r1': 'Cafe owner, Cairo',
@@ -224,6 +234,12 @@
       progressBar.style.width = (p * 100).toFixed(2) + '%';
     }
   }
+  var lastY = window.pageYOffset || 0, tickAcc = 0;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset || 0;
+    tickAcc += Math.abs(y - lastY); lastY = y;
+    if (tickAcc > 110) { tickAcc = 0; sound.tick(0.05); }
+  }, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   applyLang(lang);
@@ -270,8 +286,7 @@
     setTimeout(function () { sound.whoosh(0.2); }, 820);
     gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero-name', { opacity: 0, filter: 'blur(18px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1.9, ease: 'power2.out' }, 0)
-      .from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
+    tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
       .from('.hero-role', { opacity: 0, y: 16, duration: 0.8 }, 0.16)
       .from('.hero-tag', { opacity: 0, y: 16, duration: 0.8 }, 0.24)
       .from('.portrait', { opacity: 0, scale: 0.86, duration: 1, ease: 'power3.out' }, 0.22)
@@ -314,7 +329,7 @@
       'linear-gradient(140deg,#5a45a6,#1c78bf)',
       'linear-gradient(160deg,#8f74ff,#22b6e8)'
     ];
-    for (var ti = 0; ti < 15; ti++) {
+    for (var ti = 0; ti < 9; ti++) {
       var tile = document.createElement('span');
       tile.className = 'tile';
       tile.style.background = mgrads[ti % mgrads.length];
@@ -339,7 +354,7 @@
       .to('.intro-foot', { opacity: 1, duration: 0.4 }, 0.42)
       .to('.intro-skipall', { opacity: 1, duration: 0.4 }, 0.42)
       .to(['.bubble', '.intro-foot'], { opacity: 0, y: -18, duration: 0.45, ease: 'power2.in' }, 1.95)
-      .to('.intro-photo', { opacity: 0, scale: 0.94, filter: 'blur(7px)', duration: 1, ease: 'power2.inOut' }, 2.1)
+      .to('.intro-photo', { opacity: 0, scale: 1.04, duration: 1, ease: 'power2.inOut' }, 2.1)
       .to('.bubble-arrow', { opacity: 0, duration: 0.6 }, 2.1)
       .to('.intro-backdrop img', { opacity: 0.3, duration: 0.9 }, 2.15)
       .to('.intro-skipall', { opacity: 0.35, duration: 0.4 }, 2.1)
@@ -579,6 +594,29 @@
   }
 
 
+
+  /* ------------------------- horizontal index passage (sticky, no pin) */
+  (function initHStrip() {
+    var sec = $('.hstrip'), track = $('#hstripTrack');
+    if (!sec || !track || !hasGSAP || !hasST || reduce) return;
+    if (window.matchMedia('(max-width: 999px)').matches) return;
+    var dist = 0;
+    function measure() {
+      dist = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+      sec.style.height = (window.innerHeight + dist) + 'px';
+    }
+    measure();
+    gsap.to(track, {
+      x: function () { return -dist; },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: sec, start: 'top top', end: function () { return '+=' + dist; },
+        scrub: 0.6, invalidateOnRefresh: true, onRefresh: measure
+      }
+    });
+    window.addEventListener('resize', function () { measure(); if (hasST) ScrollTrigger.refresh(); });
+  })();
+
   /* ------------------------------------------- hero motif + cta mechanism */
   (function initHeroMotif() {
     var hm = $('#heroMotif'), scr = $('#hmScreen'), cm = $('#ctaMotif');
@@ -595,7 +633,7 @@
     var build = function () {
       if (hm && scr && !scr.childElementCount) {
         var tiles = [];
-        for (var i = 0; i < 15; i++) {
+        for (var i = 0; i < 9; i++) {
           var el = document.createElement('span');
           el.className = 'tile';
           el.style.background = grads[i % grads.length];
@@ -619,7 +657,7 @@
           .to(scr, { rotate: 0, scale: 1, duration: 1.8, ease: 'power2.inOut' }, 7.0);
         timelines.push(tl);
       }
-      if (cm && !cm.childElementCount) {
+      if (false && cm && !cm.childElementCount) {
         var n = 7, pieces = [];
         for (var k = 0; k < n; k++) {
           var piece = document.createElement('span');
@@ -664,7 +702,7 @@
       'linear-gradient(140deg,#5a45a6,#1c78bf)',
       'linear-gradient(160deg,#8f74ff,#22b6e8)'
     ];    var tiles = [];
-    for (var i = 0; i < 15; i++) {
+    for (var i = 0; i < 9; i++) {
       var t = document.createElement('span');
       t.className = 'tile';
       t.style.background = grads[i % grads.length];
@@ -687,7 +725,7 @@
         trigger: '.morph',
         start: 'top top',
         end: narrow ? '+=170%' : '+=240%',
-        pin: '.morph-pin',
+        pin: false,
         scrub: 0.7,
         anticipatePin: 1,
         invalidateOnRefresh: true,
