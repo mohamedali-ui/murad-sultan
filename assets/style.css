@@ -1038,15 +1038,17 @@ html{overflow-anchor:none}
   position:absolute;z-index:0;pointer-events:none;user-select:none;
   top:-30%;left:50%;transform:translateX(-50%);
   width:min(118%,820px);height:auto;
-  opacity:.5;filter:saturate(.92) contrast(.94) blur(.4px);
+  opacity:.44;filter:saturate(.92) contrast(.94) brightness(.84) blur(.3px);
   -webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
   mask-image:radial-gradient(closest-side at 50% 46%,#000 42%,rgba(0,0,0,.45) 68%,rgba(0,0,0,0) 88%);
 }
 .hero-inner{position:relative;z-index:2}
 @media (max-width:899px){
-  .hero-machine{width:132%;top:-13%;opacity:.30}
+  .hero-machine{width:126%;top:-10%;opacity:.26}
 }
 
+video.hero-machine{aspect-ratio:540/676;height:auto;object-fit:contain}
+.footer-credit{display:block;margin-top:6px;font-size:11px;letter-spacing:.04em;opacity:.42}
 html,body{overflow-x:clip}
 .hero{overflow:hidden}
 .hero-machine{max-width:none}
