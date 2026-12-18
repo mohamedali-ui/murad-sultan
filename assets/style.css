@@ -337,8 +337,8 @@ body::after{
 .portrait-img{
   position:relative;z-index:1;
   width:100%;height:100%;object-fit:contain;display:block;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
   mask-image:radial-gradient(circle closest-side at 50% 43%,#000 33%,rgba(0,0,0,.92) 55%,rgba(0,0,0,.5) 76%,rgba(0,0,0,.14) 90%,transparent 100%);
