@@ -372,7 +372,7 @@
       .to(montage, { opacity: 0, duration: 0.35 }, 3.82)
       .to('.intro', { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, 3.95)
       .add(heroIn(), 4.05)
-      .call(function () { intro.style.display = 'none'; });
+      .call(function () { intro.style.display = 'none'; window.dispatchEvent(new Event('intro:done')); });
   }
 
   function skipOpening() {
