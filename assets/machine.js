@@ -10,9 +10,14 @@
     if (started) return; started = true;
     var s = document.createElement('script');
     s.src = 'assets/three.min.js';
-    s.onload = function(){ try { build(); } catch(e) { stage.classList.add('is-fallback'); } };
-    s.onerror = function(){ stage.classList.add('is-fallback'); };
+    s.onload = function(){ try { build(); } catch(e) { fallback(e); } };
+    s.onerror = function(){ fallback('three failed to load'); };
     document.head.appendChild(s);
+  }
+
+  function fallback(why){
+    if (window.console && console.warn) console.warn('machine: falling back to poster', why);
+    stage.classList.add('is-fallback');
   }
 
   function build(){
@@ -26,7 +31,7 @@
     if (phone) { cam.position.set(0.2, 3.05, 6.0); cam.lookAt(0, 0.62, 0); }
     else { cam.position.set(0.2, 2.55, 6.6); cam.lookAt(0, 0.55, 0); }
 
-    (function env(){
+    if (!phone) (function env(){
       var c = document.createElement('canvas'); c.width=512; c.height=256;
       var x = c.getContext('2d');
       var g = x.createLinearGradient(0,0,0,256);
@@ -50,7 +55,9 @@
     var alu = new THREE.MeshStandardMaterial({color:0xb9c2d6, metalness:1, roughness:.32, envMapIntensity:1.25});
     var aluDark = new THREE.MeshStandardMaterial({color:0x8d97ad, metalness:1, roughness:.42, envMapIntensity:1});
     var black = new THREE.MeshStandardMaterial({color:0x0a0c16, metalness:.6, roughness:.5});
-    var glass = new THREE.MeshPhysicalMaterial({color:0x0a0e1a, metalness:0, roughness:.08, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:.85, transparent:true, opacity:.22, depthWrite:false});
+    var glass = phone
+      ? new THREE.MeshStandardMaterial({color:0x0a0e1a, metalness:.1, roughness:.14, envMapIntensity:.7, transparent:true, opacity:.2, depthWrite:false})
+      : new THREE.MeshPhysicalMaterial({color:0x0a0e1a, metalness:0, roughness:.08, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:.85, transparent:true, opacity:.22, depthWrite:false});
 
     var lap = new THREE.Group(); scene.add(lap);
     var BW=3, BD=2.05, TH=.075;
@@ -143,6 +150,8 @@
       pl.rotation.x = -Math.PI/2; pl.position.set(0,-TH*.6,.1); scene.add(pl);
     })();
 
+    stage.classList.add('is-ready');
+
     function resize(){
       var w = stage.clientWidth, h = stage.clientHeight;
       r.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix();
@@ -194,9 +203,16 @@
     }, {threshold: 0.05}).observe(stage);
   }
 
+  /* start on the first of: the section approaching, a scroll, or 2.5s of idle */
+  var kicked = false;
+  function kick(){ if (kicked) return; kicked = true; start(); }
   if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(es, obs){
-      es.forEach(function(e){ if (e.isIntersecting){ start(); obs.disconnect(); } });
-    }, {rootMargin: '400px'}).observe(stage);
-  } else { start(); }
+    try {
+      new IntersectionObserver(function(es, obs){
+        es.forEach(function(e){ if (e.isIntersecting){ kick(); obs.disconnect(); } });
+      }, {rootMargin: '600px'}).observe(stage);
+    } catch(e) { kick(); }
+  }
+  window.addEventListener('scroll', kick, {passive:true, once:true});
+  setTimeout(kick, 2500);
 })();

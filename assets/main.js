@@ -31,7 +31,8 @@
 
   /* ------------------------------------------------------------------ sound */
   var sound = (function () {
-    var ctx = null, bedGain = null, tickBuf = null, whooshBuf = null, started = false, failed = false, lastTick = 0, acc = 0;
+    /* sound is removed on purpose: he does not want any audio on scroll or transitions */
+  var ctx = null, started = false, failed = false;
     var KEY = 'ms-sound';
     var muted = false;
     try { muted = localStorage.getItem(KEY) === '0'; } catch (e) {}
@@ -57,29 +58,8 @@
         bedGain = ctx.createGain();
         bedGain.gain.value = level();
         bedGain.connect(ctx.destination);
-                load('assets/whoosh.mp3').then(function (buf) { whooshBuf = buf; }).catch(function () {});
         if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       } catch (e) { failed = true; }
-    }
-    function tick(rate) {
-      if (!ctx || !tickBuf || failed || muted) return;
-      var now = ctx.currentTime;
-      if (now - lastTick < 0.055) return;
-      lastTick = now;
-      try {
-        var s2 = ctx.createBufferSource(); s2.buffer = tickBuf;
-        s2.playbackRate.value = 0.94 + Math.random() * 0.14;
-        var g = ctx.createGain(); g.gain.value = (typeof rate === 'number' ? rate : 0.055);
-        s2.connect(g); g.connect(ctx.destination); s2.start(0);
-      } catch (e) {}
-    }
-    function whoosh(v) {
-      if (!ctx || !whooshBuf || muted || failed) return;
-      try {
-        var s = ctx.createBufferSource(); s.buffer = whooshBuf;
-        var g = ctx.createGain(); g.gain.value = (typeof v === 'number' ? v : 0.28);
-        s.connect(g); g.connect(ctx.destination); s.start(0);
-      } catch (e) {}
     }
     function toggle() {
       muted = !muted;
@@ -102,7 +82,7 @@
     };
     document.addEventListener('pointerdown', kick);
     document.addEventListener('keydown', kick);
-    return { start: start, whoosh: whoosh, tick: tick };
+    return { start: start };
   })();
 
 
@@ -215,7 +195,6 @@
       b.addEventListener('click', function () {
         if (b.getAttribute('data-lang') === lang) return;
         applyLang(b.getAttribute('data-lang'));
-        sound.whoosh(0.035);
       });
     });
   }
@@ -279,9 +258,6 @@
 
   function heroIn() {
     if (!hasGSAP) return;
-    sound.start();
-    sound.whoosh(0.07);
-    setTimeout(function () { sound.whoosh(0.05); }, 820);
     gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
@@ -414,7 +390,6 @@
   /* ------------------------------------------------------------ active nav */
   var navLinks = $$('.nav-links a');
   $$('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function () { sound.whoosh(0.035); });
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -496,7 +471,6 @@
       filters.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       applyFilter(btn.dataset.filter);
-      sound.whoosh(0.04);
     });
   });
 
@@ -710,8 +684,6 @@
     });
 
     if (hasST) {
-      ScrollTrigger.create({ trigger: '.morph', start: 'top 60%', once: true, onEnter: function () { sound.whoosh(0.05); } });
-      ScrollTrigger.create({ trigger: '#work', start: 'top 70%', once: true, onEnter: function () { sound.whoosh(0.045); } });
     }
 
     tl.fromTo('#laptop',

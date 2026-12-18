@@ -975,3 +975,7 @@ body::after{
   width:min(78vmin,520px);aspect-ratio:1;pointer-events:none;z-index:2;
 }
 @media (max-width:899px){ .intro-mark{width:min(86vw,380px)} }
+
+/* the machine shows a still until the 3D is ready, and keeps it if WebGL fails */
+.work-machine-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.work-machine.is-ready .work-machine-poster{opacity:0;transition:opacity .4s ease}
