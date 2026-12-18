@@ -1,1 +1,34 @@
-# murad-sultan
+# مراد سلطان — Murad Sultan Graphic Design
+
+Static site. No build step: open `index.html` or serve the folder.
+
+## Files
+- `index.html` — all markup and content.
+- `assets/style.css` — design system, layout, components.
+- `assets/main.js` — intro, hero, scroll deconstruction, filters, lightbox.
+- `assets/gsap.min.js`, `assets/ScrollTrigger.min.js` — GSAP 3.12.5, vendored.
+- `assets/syne-latin.woff2` — display face. `assets/cairo-arabic.woff2` — Arabic UI face.
+  `assets/space-grotesk-latin.woff2` — Latin UI face (declared under the Cairo family with a Latin unicode-range).
+- `assets/murad-portrait.jpg` — his photo, cleaned (top-left text removed).
+- `assets/murad-portrait-original.jpg` — his original file, untouched.
+- `assets/murad-portrait-720.jpg` — 720px copy for phones.
+- `assets/preview.png` — 1200x630 link preview.
+
+## Adding the real work
+Every tile in `#workGrid` is a placeholder. To place a piece:
+
+1. Put the image in `assets/` (e.g. `assets/work-logo-01.jpg`).
+2. In `index.html`, inside that card's `<span class="work-media">`, add
+   `<img src="assets/work-logo-01.jpg" alt="..." loading="lazy">` and delete the
+   `work-ghost` and `ph-tag` spans in that card.
+3. In `assets/main.js`, give the card's button `data-img="assets/work-logo-01.jpg"` and set
+   `.lightbox-media` to that image on open, so the piece opens full size.
+
+## Contact
+The WhatsApp number lives in `assets/main.js`: `WA_NUMBER = '201120687756'`.
+The prefilled message is `WA_TEXT` just below it.
+
+## Motion
+GSAP + ScrollTrigger only. The deconstruction section (`#morph`) is a pinned, scrubbed
+timeline; every reveal respects `prefers-reduced-motion`, in which case the page renders
+statically with no pinning.
