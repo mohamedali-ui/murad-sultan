@@ -200,7 +200,10 @@
       <p class="work-kicker" data-reveal data-i18n="work.kicker">Portfolio</p>
 
       <h2 class="work-title" data-reveal data-i18n="work.title">شغلي</h2>
-      <div class="work-machine" id="workMachine" aria-hidden="true"><img class="work-machine-poster" src="assets/machine-poster.jpg" alt=""><canvas id="lapCanvas"></canvas></div>
+      <div class="work-machine" id="workMachine" aria-hidden="true"><img class="work-machine-poster" src="assets/machine-poster.jpg" alt="" width="560" height="392">
+          <video class="work-machine-loop" muted loop playsinline preload="none" poster="assets/machine-poster.jpg" aria-hidden="true" width="560" height="392">
+            <source src="assets/machine.mp4" type="video/mp4">
+          </video><canvas id="lapCanvas"></canvas></div>
       <p class="work-sub" data-reveal data-i18n="work.sub">اختار نوع الشغل اللي تحب تشوفه</p>
     </header>
 
@@ -519,5 +522,6 @@
 <script src="assets/main.js" defer></script>
 <script src="assets/machine.js" defer></script>
 <script src="assets/signature.js" defer></script>
+<script src="assets/machineloop.js" defer></script>
 </body>
 </html>
