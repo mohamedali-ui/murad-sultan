@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="مراد سلطان — Murad Sultan Graphic Design">
 <meta property="og:description" content="Design That Stops The Scroll.">
-<meta property="og:image" content="assets/preview.png">
+<meta property="og:image" content="assets/machine-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%235fe3f5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%238f74ff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/murad-portrait-720.jpg" imagesrcset="assets/murad-portrait-720.jpg 720w, assets/murad-portrait.jpg 1254w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/murad-portrait-720.webp" imagesrcset="assets/murad-portrait-720.webp 720w, assets/murad-portrait.webp 1254w" imagesizes="100vw" type="image/webp">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.className += " js";</script>
 </head>
@@ -33,7 +33,7 @@
 <!-- ============================ INTRO ============================ -->
 <div class="intro" id="intro">
   <div class="intro-backdrop" aria-hidden="true">
-    <img src="assets/murad-portrait-720.jpg" alt="" width="720" height="720">
+    <picture><source type="image/avif" srcset="assets/murad-portrait-720.avif"><source type="image/webp" srcset="assets/murad-portrait-720.webp"><img src="assets/murad-portrait-720.jpg" alt="" width="720" height="720"></picture>
   </div>
 
   <button class="intro-skipall" id="skipAll" type="button" aria-label="تخطي المقدمة">
@@ -43,12 +43,16 @@
 
   <div class="intro-inner">
     <div class="intro-visual" id="introStage">
-      <img class="intro-photo" id="introPhoto"
+      <picture class="intro-photo-wrap">
+        <source type="image/avif" srcset="assets/murad-portrait-720.avif 720w, assets/murad-portrait.avif 1254w" sizes="(max-width: 899px) 92vw, 84vh">
+        <source type="image/webp" srcset="assets/murad-portrait-720.webp 720w, assets/murad-portrait.webp 1254w" sizes="(max-width: 899px) 92vw, 84vh">
+        <img class="intro-photo" id="introPhoto"
            src="assets/murad-portrait-720.jpg"
            srcset="assets/murad-portrait-720.jpg 720w, assets/murad-portrait.jpg 1254w"
            sizes="(max-width: 899px) 92vw, 84vh"
            width="1254" height="1254" fetchpriority="high" decoding="async"
            alt="مراد سلطان">
+      </picture>
 
       <div class="bubble" id="bubble">
         <p class="bubble-en" id="bubbleEn">Welcome to my world!</p>
