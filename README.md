@@ -32,3 +32,20 @@ The prefilled message is `WA_TEXT` just below it.
 GSAP + ScrollTrigger only. The deconstruction section (`#morph`) is a pinned, scrubbed
 timeline; every reveal respects `prefers-reduced-motion`, in which case the page renders
 statically with no pinning.
+
+## Testimonials
+
+The four client reviews in `index.html` are **placeholder copy, not real clients**.
+They sit inside one marked block:
+
+```
+<!-- SAMPLE TESTIMONIALS — placeholder copy, not real clients. -->
+<section class="testi" id="words"> ... </section>
+```
+
+To swap in real ones, edit that block only: each `<blockquote>` is one review and
+each `<figcaption>` carries the first name and the role. The Arabic text lives in
+the HTML; the English translation lives in `assets/main.js` under `I18N.en`
+(`testi.q1`…`testi.q4`, `testi.n1`…`testi.n4`, `testi.r1`…`testi.r4`).
+Nothing on the page labels them as samples — that is deliberate, so replace them
+before the site is used to win work.
