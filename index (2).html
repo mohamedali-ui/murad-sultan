@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراد سلطان — Murad Sultan Graphic Design</title>
+<meta name="description" content="مراد سلطان، مصمم جرافيك. لوجوهات، صور مصغرة يوتيوب، بوسترات، سوشيال ميديا، أغلفة كتب، ستوريز وفيديوهات.">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مراد سلطان — Murad Sultan Graphic Design">
+<meta property="og:description" content="Design That Stops The Scroll.">
+<meta property="og:image" content="assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%235fe3f5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%238f74ff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/murad-portrait-720.jpg" imagesrcset="assets/murad-portrait-720.jpg 720w, assets/murad-portrait.jpg 1254w" imagesizes="100vw">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-ring"><em>فتح</em></span>
+  <span class="cursor-dot"></span>
+</div>
+
+<!-- ============================ INTRO ============================ -->
+<div class="intro" id="intro">
+  <div class="intro-backdrop" aria-hidden="true">
+    <img src="assets/murad-portrait-720.jpg" alt="" width="720" height="720">
+  </div>
+
+  <button class="intro-skipall" id="skipAll" type="button" aria-label="تخطي المقدمة">
+    <span>تخطي</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l9 7-9 7M17 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="intro-inner">
+    <div class="intro-visual" id="introStage">
+      <img class="intro-photo" id="introPhoto"
+           src="assets/murad-portrait-720.jpg"
+           srcset="assets/murad-portrait-720.jpg 720w, assets/murad-portrait.jpg 1254w"
+           sizes="(max-width: 899px) 92vw, 84vh"
+           width="1254" height="1254" fetchpriority="high" decoding="async"
+           alt="مراد سلطان">
+
+      <div class="bubble" id="bubble">
+        <p class="bubble-en" id="bubbleEn">Welcome to my world!</p>
+        <p class="bubble-ar" dir="rtl" lang="ar">أهلًا بكم في عالمي</p>
+      </div>
+
+      <svg class="bubble-arrow" viewBox="0 0 120 120" fill="none" aria-hidden="true" preserveAspectRatio="xMinYMin meet">
+        <path class="arrow-path" d="M4 6 C 26 52, 54 82, 110 110" stroke="url(#arrowGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="arrow-head" d="M110 110 l-17 -2 M110 110 l0 -16" stroke="url(#arrowGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b9c8ff"/>
+            <stop offset="1" stop-color="#5fe3f5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="intro-montage" id="introMontage" aria-hidden="true">
+      <div class="intro-screen" id="introScreen"></div>
+      <div class="intro-chips" id="introChips" aria-hidden="true">
+        <span dir="rtl" lang="ar">لوجوهات</span>
+        <span dir="rtl" lang="ar">بوسترات</span>
+        <span dir="rtl" lang="ar">ستوريز</span>
+      </div>
+    </div>
+
+    <div class="intro-foot">
+      <p class="intro-name" dir="rtl" lang="ar">مراد سلطان<span>Murad Sultan · Graphic Design</span></p>
+      <button class="intro-skip" id="skipIntro" type="button">
+        <span>دخول</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="مراد سلطان">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text" dir="rtl" lang="ar">مراد سلطان</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#work" data-nav="work" dir="rtl" lang="ar">شغلي</a>
+    <a href="#morph" data-nav="morph" dir="rtl" lang="ar">الحركة</a>
+  </nav>
+  <a class="nav-cta" href="#work" dir="rtl" lang="ar">شوف شغلي</a>
+</header>
+
+<main id="main">
+
+<!-- ============================ HOME ============================ -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="grid-lines"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <h1 class="hero-name" id="heroName" aria-label="Murad Sultan">
+      <span class="line"><span class="word">MURAD</span></span>
+      <span class="line"><span class="word">SULTAN</span></span>
+    </h1>
+
+    <p class="hero-role" data-hero="1">Graphic Design</p>
+    <p class="hero-tag" data-hero="2">Design That Stops The Scroll</p>
+
+    <div class="portrait" id="portrait" data-hero="3">
+      <span class="portrait-ring" aria-hidden="true"></span>
+      <span class="portrait-ring ring-2" aria-hidden="true"></span>
+      <span class="portrait-inner">
+        <img class="portrait-img"
+             src="assets/murad-portrait-720.jpg"
+             srcset="assets/murad-portrait-720.jpg 720w, assets/murad-portrait.jpg 1254w"
+             sizes="(max-width: 899px) 62vw, 320px"
+             width="1254" height="1254" alt="مراد سلطان" loading="eager" decoding="async">
+      </span>
+    </div>
+
+    <a class="cta" href="#work" id="heroCta" data-hero="4" data-magnet dir="rtl" lang="ar">
+      <span>شوف شغلي</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="mouse"><i></i></span>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================ MORPH ============================ -->
+<section class="morph" id="morph">
+  <div class="morph-pin">
+    <div class="morph-inner">
+      <header class="morph-head">
+        <span class="morph-chip"><i aria-hidden="true"></i>اسحب لتفكيك الشاشة</span>
+        <p class="morph-ar" dir="rtl" lang="ar">كل تصميم بيتفكّك لطبقات</p>
+      </header>
+
+      <div class="stage" id="morphStage">
+        <div class="laptop" id="laptop">
+          <div class="laptop-lid" id="lid">
+            <span class="laptop-chrome" aria-hidden="true"></span>
+            <div class="laptop-bezel">
+              <div class="laptop-screen" id="laptopScreen"></div>
+            </div>
+            <span class="laptop-cam" id="laptopCam" aria-hidden="true"></span>
+          </div>
+          <div class="laptop-base" id="laptopBase">
+            <span class="laptop-notch" aria-hidden="true"></span>
+            <div class="laptop-keys" id="laptopKeys" aria-hidden="true"></div>
+          </div>
+          <div class="laptop-shadow" id="laptopShadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="tags" id="tags" aria-hidden="true">
+          <div class="tag" data-tag="1" style="left:1%;top:14%"><span dir="rtl" lang="ar">الشاشة</span><i style="--len:74px"></i></div>
+          <div class="tag" data-tag="2" style="right:0%;top:32%"><i style="--len:58px;--dir:-1"></i><span dir="rtl" lang="ar">الشبكة</span></div>
+          <div class="tag" data-tag="3" style="left:5%;bottom:20%"><span dir="rtl" lang="ar">الألوان</span><i style="--len:52px"></i></div>
+          <div class="tag" data-tag="4" style="right:5%;bottom:8%"><i style="--len:44px;--dir:-1"></i><span dir="rtl" lang="ar">الخط</span></div>
+        </div>
+
+        <div class="cue" id="cue" aria-hidden="true">
+          <span class="mouse"><i></i></span>
+          <svg class="cue-arrow" viewBox="0 0 16 16" fill="none"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl-stage" id="tlStage" dir="rtl" lang="ar">٠١ — التجميع</div>
+        <div class="tl-line"><i class="tl-fill" id="tlFill"></i><span class="tl-marker" id="tlMarker"></span></div>
+        <div class="tl-meta"><span>البداية</span><span>النهاية</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WORK ============================ -->
+<section class="work" id="work">
+  <div class="container">
+    <header class="work-head" dir="rtl">
+      <p class="work-kicker" data-reveal>Portfolio</p>
+      <h2 class="work-title" data-reveal dir="rtl" lang="ar">شغلي</h2>
+      <p class="work-sub" data-reveal dir="rtl" lang="ar">اختار نوع الشغل اللي تحب تشوفه</p>
+    </header>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter work" dir="rtl">
+      <button type="button" class="filter is-active" data-filter="all" lang="ar">الكل <em>14</em></button>
+      <button type="button" class="filter" data-filter="logo" lang="ar">لوجوهات <em>2</em></button>
+      <button type="button" class="filter" data-filter="thumbnails" lang="ar">صور مصغرة يوتيوب <em>2</em></button>
+      <button type="button" class="filter" data-filter="posters" lang="ar">بوسترات <em>2</em></button>
+      <button type="button" class="filter" data-filter="social" lang="ar">سوشيال ميديا <em>2</em></button>
+      <button type="button" class="filter" data-filter="books" lang="ar">أغلفة كتب <em>2</em></button>
+      <button type="button" class="filter" data-filter="stories" lang="ar">ستوريز <em>2</em></button>
+      <button type="button" class="filter" data-filter="video" lang="ar">فيديوهات <em>2</em></button>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <article class="work-card" data-cat="logo">
+        <button class="work-btn" type="button" data-cat="لوجوهات" data-short="لوجو" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">لوجو</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">لوجوهات</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="logo">
+        <button class="work-btn" type="button" data-cat="لوجوهات" data-short="لوجو" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">لوجو</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">لوجوهات</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="thumbnails">
+        <button class="work-btn" type="button" data-cat="صور مصغرة يوتيوب" data-short="يوتيوب" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">يوتيوب</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">صور مصغرة يوتيوب</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="thumbnails">
+        <button class="work-btn" type="button" data-cat="صور مصغرة يوتيوب" data-short="يوتيوب" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">يوتيوب</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">صور مصغرة يوتيوب</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="posters">
+        <button class="work-btn" type="button" data-cat="بوسترات" data-short="بوستر" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">بوستر</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">بوسترات</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="posters">
+        <button class="work-btn" type="button" data-cat="بوسترات" data-short="بوستر" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">بوستر</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">بوسترات</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="social">
+        <button class="work-btn" type="button" data-cat="سوشيال ميديا" data-short="سوشيال" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">سوشيال</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">سوشيال ميديا</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="social">
+        <button class="work-btn" type="button" data-cat="سوشيال ميديا" data-short="سوشيال" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">سوشيال</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">سوشيال ميديا</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="books">
+        <button class="work-btn" type="button" data-cat="أغلفة كتب" data-short="غلاف" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">غلاف</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">أغلفة كتب</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="books">
+        <button class="work-btn" type="button" data-cat="أغلفة كتب" data-short="غلاف" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">غلاف</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">أغلفة كتب</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="stories">
+        <button class="work-btn" type="button" data-cat="ستوريز" data-short="ستوري" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">ستوري</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">ستوريز</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="stories">
+        <button class="work-btn" type="button" data-cat="ستوريز" data-short="ستوري" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">ستوري</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">ستوريز</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="video">
+        <button class="work-btn" type="button" data-cat="فيديوهات" data-short="فيديو" data-slot="01">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">فيديو</span>
+            <span class="work-index" aria-hidden="true">01</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">فيديوهات</span>
+            <span class="work-slot">Slot 01</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="work-card" data-cat="video">
+        <button class="work-btn" type="button" data-cat="فيديوهات" data-short="فيديو" data-slot="02">
+          <span class="work-media">
+            <span class="ph-marks" aria-hidden="true"></span>
+            <span class="work-ghost" aria-hidden="true">فيديو</span>
+            <span class="work-index" aria-hidden="true">02</span>
+            <span class="ph-tag">الصورة في الطريق</span>
+          </span>
+          <span class="work-meta">
+            <span class="work-cat">فيديوهات</span>
+            <span class="work-slot">Slot 02</span>
+            <span class="work-open" aria-hidden="true">فتح<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+    </div>
+
+    <p class="grid-note" data-reveal dir="rtl" lang="ar">
+      <span class="ph-tag">الصور في الطريق</span>
+      كل إطار هنا فاضي ومستني شغل حقيقي. أول ما الصور توصل بتتحط مكانه واحدة واحدة.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="footer-mark" aria-hidden="true"></span>
+    <span class="footer-name" dir="rtl" lang="ar">مراد سلطان — Murad Sultan</span>
+    <span class="footer-role">Graphic Design</span>
+    <span class="footer-year">© 2026</span>
+  </div>
+</footer>
+
+<a class="wa" id="waButton" href="#contact" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+  <span class="wa-text" dir="rtl" lang="ar">كلّمني واتساب</span>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite" dir="rtl" lang="ar"></div>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lightbox-backdrop" data-lb-close></div>
+  <div class="lightbox-panel" role="document">
+    <button class="lightbox-close" type="button" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lightbox-media" id="lbMedia">
+      <span class="ph-marks" aria-hidden="true"></span>
+      <span class="work-ghost" id="lbGhost" aria-hidden="true"></span>
+      <span class="ph-tag" dir="rtl" lang="ar">الصورة في الطريق</span>
+    </div>
+    <div class="lightbox-meta">
+      <p class="lightbox-cat" id="lbCat" dir="rtl" lang="ar"></p>
+      <h3 id="lbTitle" dir="rtl" lang="ar"></h3>
+      <p class="lightbox-note" id="lbNote" dir="rtl" lang="ar"></p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/gsap.min.js" defer></script>
+<script src="assets/ScrollTrigger.min.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
