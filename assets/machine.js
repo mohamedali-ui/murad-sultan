@@ -1,8 +1,9 @@
 /* the machine: a lazy Three.js laptop. Nothing here runs until the section is near. */
 (function(){
-  var stage = document.getElementById('lapStage');
+  var stage = document.getElementById('workMachine');
   var cv = document.getElementById('lapCanvas');
-  if (!stage || !cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!stage || !cv) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = false, visible = false, raf = 0;
 
   function start(){
@@ -146,12 +147,12 @@
     }
     resize(); window.addEventListener('resize', resize);
 
-    var t0 = performance.now();
+    
     function ease(t){ return t<.5 ? 2*t*t : -1+(4-2*t)*t; }
     function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
     function tick(){
       if (!visible){ raf = 0; return; }
-      var t = ((performance.now()-t0)/1000) % 12;
+      var t = (performance.now()/1000) % 12;
       var open = t<1.4?0 : t<2.6? ease((t-1.4)/1.2) : t<8.4?1 : t<9.8? 1-ease((t-8.4)/1.4) : 0;
       hinge.rotation.x = (1-open)*(Math.PI/2) - open*.18;
       var rise = t<2.4?0 : t<3.4? ease((t-2.4)/1) : t<7.4?1 : t<8.2? 1-ease((t-7.4)/.8) : 0;
@@ -174,6 +175,7 @@
       r.render(scene, cam);
       raf = requestAnimationFrame(tick);
     }
+    if (reduced){ visible = true; tick(); visible = false; return; }
     new IntersectionObserver(function(es){
       es.forEach(function(e){
         visible = e.isIntersecting;

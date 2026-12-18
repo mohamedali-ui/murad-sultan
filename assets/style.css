@@ -943,3 +943,27 @@ body::after{
 .lapsec-stage canvas{display:block;width:100%;height:100%}
 .lapsec-note{margin:22px auto 0;max-width:520px;font-family:var(--f-ar);font-size:15px;
   line-height:1.9;color:rgba(220,240,250,.65)}
+
+/* ------------------------------- the mark, back in the work heading */
+.work-head{position:relative}
+.work-machine{
+  position:absolute;z-index:0;pointer-events:none;
+  inset-inline-end:0;top:-2%;
+  width:clamp(200px,22vw,300px);aspect-ratio:16/11;
+  opacity:.92;
+}
+.work-machine canvas{display:block;width:100%;height:100%}
+@media (max-width:899px){
+  .work-machine{width:min(56vw,230px);inset-inline-end:-2%;top:-4%}
+}
+
+/* filters: a real scroller on phones, with a fade at both edges */
+@media (max-width:899px){
+  .filters{
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:var(--pad);
+    -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0) 0,rgba(0,0,0,1) 26px,rgba(0,0,0,1) calc(100% - 26px),rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to left,rgba(0,0,0,0) 0,rgba(0,0,0,1) 26px,rgba(0,0,0,1) calc(100% - 26px),rgba(0,0,0,0) 100%);
+  }
+  .filter{scroll-snap-align:start}
+}

@@ -57,8 +57,7 @@
         bedGain = ctx.createGain();
         bedGain.gain.value = level();
         bedGain.connect(ctx.destination);
-        load('assets/tick.mp3').then(function (buf) { tickBuf = buf; }).catch(function () {});
-        load('assets/whoosh.mp3').then(function (buf) { whooshBuf = buf; }).catch(function () {});
+                load('assets/whoosh.mp3').then(function (buf) { whooshBuf = buf; }).catch(function () {});
         if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       } catch (e) { failed = true; }
     }
@@ -216,7 +215,7 @@
       b.addEventListener('click', function () {
         if (b.getAttribute('data-lang') === lang) return;
         applyLang(b.getAttribute('data-lang'));
-        sound.whoosh(0.12);
+        sound.whoosh(0.035);
       });
     });
   }
@@ -234,11 +233,10 @@
       progressBar.style.width = (p * 100).toFixed(2) + '%';
     }
   }
-  var lastY = window.pageYOffset || 0, tickAcc = 0;
+  var lastY = window.pageYOffset || 0;
   window.addEventListener('scroll', function () {
     var y = window.pageYOffset || 0;
-    tickAcc += Math.abs(y - lastY); lastY = y;
-    if (tickAcc > 110) { tickAcc = 0; sound.tick(0.05); }
+    lastY = y;
   }, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -282,8 +280,8 @@
   function heroIn() {
     if (!hasGSAP) return;
     sound.start();
-    sound.whoosh(0.3);
-    setTimeout(function () { sound.whoosh(0.2); }, 820);
+    sound.whoosh(0.07);
+    setTimeout(function () { sound.whoosh(0.05); }, 820);
     gsap.set('.hero-name, .hero-role, .hero-tag, .portrait, .cta-wrap', { opacity: 1 });
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero-name .word', { yPercent: 116, duration: 1.2, ease: 'expo.out', stagger: 0.09 }, 0)
@@ -416,7 +414,7 @@
   /* ------------------------------------------------------------ active nav */
   var navLinks = $$('.nav-links a');
   $$('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function () { sound.whoosh(0.12); });
+    a.addEventListener('click', function () { sound.whoosh(0.035); });
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -498,7 +496,7 @@
       filters.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       applyFilter(btn.dataset.filter);
-      sound.whoosh(0.14);
+      sound.whoosh(0.04);
     });
   });
 
@@ -712,8 +710,8 @@
     });
 
     if (hasST) {
-      ScrollTrigger.create({ trigger: '.morph', start: 'top 60%', once: true, onEnter: function () { sound.whoosh(0.2); } });
-      ScrollTrigger.create({ trigger: '#work', start: 'top 70%', once: true, onEnter: function () { sound.whoosh(0.18); } });
+      ScrollTrigger.create({ trigger: '.morph', start: 'top 60%', once: true, onEnter: function () { sound.whoosh(0.05); } });
+      ScrollTrigger.create({ trigger: '#work', start: 'top 70%', once: true, onEnter: function () { sound.whoosh(0.045); } });
     }
 
     tl.fromTo('#laptop',
