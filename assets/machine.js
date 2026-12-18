@@ -95,6 +95,30 @@
       new THREE.MeshStandardMaterial({map:tex, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:1.75, metalness:0, roughness:.9}));
     scr.position.set(0,lidH/2,.035); lidG.add(scr);
     var gl = new THREE.Mesh(new THREE.PlaneGeometry(BW-.14,lidH-.14), glass); gl.position.set(0,lidH/2,.042); lidG.add(gl);
+    function mCanvas(w,h,bg,fg){
+      var c=document.createElement('canvas'); c.width=w; c.height=h;
+      var x=c.getContext('2d');
+      if(bg){ x.fillStyle=bg; x.fillRect(0,0,w,h); }
+      x.strokeStyle=fg; x.lineWidth=Math.round(w*0.085); x.lineCap='round'; x.lineJoin='round';
+      var l=w*0.22, r=w*0.78, t=h*0.24, b=h*0.76, mid=(l+r)/2;
+      x.beginPath();
+      x.moveTo(l,b); x.lineTo(l,t); x.lineTo(mid-w*0.02, t+(b-t)*0.62);
+      x.lineTo(mid+w*0.02, t+(b-t)*0.62); x.lineTo(r,t); x.lineTo(r,b);
+      x.stroke();
+      return c;
+    }
+    var etchTex = new THREE.CanvasTexture(mCanvas(256,256,null,'rgba(255,255,255,1)'));
+    var etch = new THREE.Mesh(new THREE.PlaneGeometry(.52,.52),
+      new THREE.MeshStandardMaterial({map:etchTex, transparent:true, alphaMap:etchTex, color:0x9aa6bd,
+        metalness:1, roughness:0.24, envMapIntensity:2.4, depthWrite:false}));
+    etch.position.set(0,lidH/2,-.031); etch.rotation.y=Math.PI; lidG.add(etch);
+
+    var wakeTex = new THREE.CanvasTexture(mCanvas(640,400,'#05070f','#eafcff'));
+    var wake = new THREE.Mesh(new THREE.PlaneGeometry(BW-.16,lidH-.16),
+      new THREE.MeshStandardMaterial({map:wakeTex, emissive:0xffffff, emissiveMap:wakeTex,
+        emissiveIntensity:1.4, metalness:0, roughness:.9, transparent:true, opacity:0}));
+    wake.position.set(0,lidH/2,.0345); lidG.add(wake);
+
     var dot = new THREE.Mesh(new THREE.SphereGeometry(.014,12,12), new THREE.MeshStandardMaterial({color:0x05070f, metalness:.9, roughness:.15, envMapIntensity:2}));
     dot.position.set(0,lidH-.035,.036); lidG.add(dot);
 
@@ -140,6 +164,9 @@
         p3.rotation.x = rise*(-.04*k);
         p3.visible = rise > .001;
       }
+      var wakeOn = t<0.9 ? Math.min(1,t/0.25) : t<2.2 ? 1 : t<3.0 ? Math.max(0,1-(t-2.2)/0.8) : 0;
+      wake.material.opacity = wakeOn;
+      scr.material.emissiveIntensity = 1.75 * (t<1.6 ? 0.05 : Math.min(1,(t-1.6)/1.2));
       var spin = t<3.6?0 : t<8? ease(clamp((t-3.6)/4.4,0,1)) : 1;
       lap.rotation.y = -.55 + spin*Math.PI*2;
       lap.rotation.x = .05;
