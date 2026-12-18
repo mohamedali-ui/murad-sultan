@@ -893,3 +893,34 @@ body::after{
   .lightbox-backdrop{backdrop-filter:none}
   .hm-chip,.ph-tag,.toast{backdrop-filter:none}
 }
+
+/* ------------------------------- the one object: CSS 3D form behind شغلي */
+.work-head{position:relative}
+.obj3d{
+  position:absolute;z-index:0;pointer-events:none;
+  inset-inline-start:1%;top:44%;transform:translateY(-50%);
+  width:clamp(220px,26vw,340px);aspect-ratio:1;
+  perspective:900px;opacity:.9;
+}
+.work-head > *:not(.obj3d){position:relative;z-index:1}
+.obj3d-core{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  animation:objspin 26s linear infinite;
+}
+.obj3d-panel{
+  position:absolute;left:50%;top:50%;width:34%;height:52%;
+  margin:-26% 0 0 -17%;
+  border:1px solid rgba(170,240,255,.35);
+  background:linear-gradient(150deg,rgba(90,69,166,.55),rgba(34,182,232,.28) 55%,rgba(6,10,30,.15));
+  box-shadow:inset 0 0 24px rgba(140,225,255,.18),0 0 22px rgba(34,182,232,.12);
+}
+.obj3d-ring{
+  position:absolute;left:50%;top:50%;border-radius:50%;
+  border:1px solid rgba(170,240,255,.28);
+}
+.obj3d-ring.r1{width:92%;height:92%;margin:-46% 0 0 -46%;transform:rotateX(72deg)}
+.obj3d-ring.r2{width:70%;height:70%;margin:-35% 0 0 -35%;transform:rotateX(72deg) rotateZ(28deg);border-color:rgba(170,240,255,.18)}
+@keyframes objspin{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+.obj3d.is-off .obj3d-core{animation-play-state:paused}
+@media (max-width:999px){ .obj3d{width:min(46vw,190px);inset-inline-start:-6%;opacity:.55} }
+@media (prefers-reduced-motion:reduce){ .obj3d-core{animation:none;transform:rotateX(-12deg) rotateY(24deg)} }

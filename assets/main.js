@@ -617,76 +617,29 @@
     window.addEventListener('resize', function () { measure(); if (hasST) ScrollTrigger.refresh(); });
   })();
 
-  /* ------------------------------------------- hero motif + cta mechanism */
-  (function initHeroMotif() {
-    var hm = $('#heroMotif'), scr = $('#hmScreen'), cm = $('#ctaMotif');
+  /* ------------------------------- the one object: CSS 3D form behind شغلي */
+  (function initWorkObject() {
+    var wrap = $('#workObj'), core = $('#workObjCore');
+    if (!wrap || !core) return;
+    var panels = [];
+    for (var i = 0; i < 8; i++) {
+      var p = document.createElement('span');
+      p.className = 'obj3d-panel';
+      p.style.transform = 'rotateY(' + (i * 45) + 'deg) translateZ(72px)';
+      core.appendChild(p);
+      panels.push(p);
+    }
     if (!hasGSAP || reduce) return;
-    var grads = [
-      'linear-gradient(150deg,#3a2c75,#5a45a6)',
-      'linear-gradient(150deg,#1c78bf,#22b6e8)',
-      'linear-gradient(150deg,#402b75,#2f6fc4)',
-      'linear-gradient(150deg,#22b6e8,#5fe3f5)',
-      'linear-gradient(140deg,#5a45a6,#1c78bf)',
-      'linear-gradient(160deg,#8f74ff,#22b6e8)'
-    ];
-    var timelines = [];
-    var build = function () {
-      if (hm && scr && !scr.childElementCount) {
-        var tiles = [];
-        for (var i = 0; i < 9; i++) {
-          var el = document.createElement('span');
-          el.className = 'tile';
-          el.style.background = grads[i % grads.length];
-          scr.appendChild(el);
-          tiles.push(el);
-        }
-        var chips = $$('.hm-chip', hm);
-        var tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8, defaults: { ease: 'power2.inOut' } });
-        tl.to(tiles, {
-            duration: 1.5, stagger: { each: 0.03, from: 'random' },
-            x: function () { return (Math.random() * 2 - 1) * 44; },
-            y: function () { return (Math.random() * 2 - 1) * 32; },
-            z: function () { return Math.random() * 90; },
-            rotate: function () { return (Math.random() * 2 - 1) * 15; },
-            scale: 0.84
-          }, 0.6)
-          .to(chips, { opacity: 1, duration: 0.4, stagger: 0.15 }, 1.0)
-          .to(tiles, { x: 0, y: 0, z: 0, rotate: 0, scale: 1, duration: 1.4, stagger: { each: 0.025, from: 'center' } }, 3.0)
-          .to(chips, { opacity: 0, duration: 0.3 }, 3.2)
-          .to(scr, { rotate: 7, scale: 1.05, duration: 1.8, ease: 'power2.inOut' }, 4.9)
-          .to(scr, { rotate: 0, scale: 1, duration: 1.8, ease: 'power2.inOut' }, 7.0);
-        timelines.push(tl);
-      }
-      if (false && cm && !cm.childElementCount) {
-        var n = 7, pieces = [];
-        for (var k = 0; k < n; k++) {
-          var piece = document.createElement('span');
-          piece.style.left = (k * (100 / n)) + '%';
-          piece.style.width = 'calc(' + (100 / n) + '% - 8px)';
-          cm.appendChild(piece);
-          pieces.push(piece);
-        }
-        var tl2 = gsap.timeline({ repeat: -1, repeatDelay: 0.9, defaults: { ease: 'power2.inOut' } });
-        tl2.to(pieces, {
-            duration: 1.4, stagger: { each: 0.05, from: 'center' },
-            x: function (i) { return (i - 3) * 10; },
-            y: function (i) { return Math.sin(i * 1.7) * 14; },
-            rotate: function (i) { return (i % 2 ? 1 : -1) * 9; },
-            scaleY: 0.7
-          }, 0.9)
-          .to(pieces, { x: 0, y: 0, rotate: 0, scaleY: 1, duration: 1.3, stagger: { each: 0.04, from: 'edges' } }, 2.8);
-        timelines.push(tl2);
-      }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            timelines.forEach(function (t) { if (e.isIntersecting) t.play(); else t.pause(); });
-          });
-        }, { threshold: 0.05 }).observe($('.hero'));
-      }
-    };
-    if (window.requestIdleCallback) requestIdleCallback(build, { timeout: 1500 });
-    else setTimeout(build, 350);
+    var tl = gsap.timeline({ repeat: -1, yoyo: true, defaults: { ease: 'sine.inOut' } });
+    tl.to(panels, { duration: 7, stagger: { each: 0.5, from: 'center' }, z: function (i) { return 34 + (i % 3) * 14; }, opacity: 0.75 });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          wrap.classList.toggle('is-off', !e.isIntersecting);
+          if (e.isIntersecting) tl.play(); else tl.pause();
+        });
+      }, { threshold: 0.05 }).observe(wrap);
+    }
   })();
 
   /* ============================================================== MORPH ==== */
