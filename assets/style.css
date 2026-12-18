@@ -1006,3 +1006,7 @@ body::after{
 /* keep the hero geometry stable when a webfont swaps in */
 html{overflow-anchor:none}
 
+
+/* the hero's decorative layer is pinned to the viewport, so text reflow can never move it */
+.hero-bg{top:0;left:0;right:0;bottom:auto;height:100svh}
+.hero-bg .grid-lines,.hero-bg .glow{position:absolute}
