@@ -6,7 +6,7 @@
   if (!v) return;
   var phone = window.matchMedia('(max-width: 899px)').matches;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!phone || reduce) return;            /* desktop runs the real 3D, reduced motion keeps the still */
+  if (reduce) return;                      /* one pre-rendered loop everywhere; reduced motion keeps the still */
 
   function on(){ wrap.classList.add('is-video'); v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
   function off(){ try { v.pause(); } catch(e) {} }

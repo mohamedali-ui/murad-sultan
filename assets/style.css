@@ -996,3 +996,9 @@ body::after{
 }
 .work-machine.is-video .work-machine-loop{display:block}
 .work-machine.is-video .work-machine-poster{opacity:0}
+
+.intro-photo-wrap{display:contents}
+
+/* accessibility: the filter counts were below the contrast threshold */
+.filter em{color:#eaf7ff;font-weight:700;opacity:1}
+.filter .count,.filter span+em{color:#eaf7ff}

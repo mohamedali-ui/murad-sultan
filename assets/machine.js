@@ -1,5 +1,7 @@
 /* the machine: a lazy Three.js laptop. Nothing here runs until the section is near. */
+/* DISABLED: the live canvas cost 55 fps; one pre-rendered loop is used everywhere instead */
 (function(){
+  if (true) return;
   var stage = document.getElementById('workMachine');
   var cv = document.getElementById('lapCanvas');
   if (!stage || !cv) return;
