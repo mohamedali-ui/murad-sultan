@@ -145,7 +145,7 @@
   try { lang = localStorage.getItem('ms-lang') || 'ar'; } catch (e) {}
   var stageLabels = STAGES[lang];
 
-  function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
+  function tx(key) { return (I18N[lang] && I18N[lang][key]) || key; }
 
   function applyLang(next) {
     lang = next;
@@ -166,18 +166,18 @@
       var tag = $('.ph-tag', card);
       if (catEl) catEl.textContent = c[lang];
       if (ghost) ghost.textContent = c.short[lang];
-      if (tag) tag.textContent = t('pending');
+      if (tag) tag.textContent = tx('pending');
       if (btn) { btn.setAttribute('data-cat', c[lang]); btn.setAttribute('data-short', c.short[lang]); }
     });
     var note = $('.grid-note');
     if (note) {
       var tag2 = $('.ph-tag', note);
-      if (tag2) tag2.textContent = t('pending');
+      if (tag2) tag2.textContent = tx('pending');
       $$('span, p', note).forEach(function () {});
       var txt = note.lastChild;
-      if (txt && txt.nodeType === 3) txt.textContent = ' ' + t('note');
+      if (txt && txt.nodeType === 3) txt.textContent = ' ' + tx('note');
     }
-    if (waBtn) waBtn.setAttribute('aria-label', t('wa.label'));
+    if (waBtn) waBtn.setAttribute('aria-label', tx('wa.label'));
     $$('.langswitch button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-lang') === lang); });
     if (hasST) ScrollTrigger.refresh();
   }
@@ -295,7 +295,7 @@
       'linear-gradient(140deg,#5a45a6,#1c78bf)',
       'linear-gradient(160deg,#8f74ff,#22b6e8)'
     ];
-    for (var t = 0; t < 15; t++) {
+    for (var ti = 0; ti < 15; ti++) {
       var tile = document.createElement('span');
       tile.className = 'tile';
       tile.style.background = mgrads[t % mgrads.length];
@@ -477,7 +477,7 @@
     lastFocus = document.activeElement;
     lbCat.textContent = cat;
     if (lbGhost) lbGhost.textContent = short || cat;
-    lbTitle.textContent = t('slot') + slot;
+    lbTitle.textContent = tx('slot') + slot;
     lbNote.textContent = (lang === 'ar' ? 'الإطار ده مستني شغل من نوع ' : 'This frame is waiting for a ') + cat + (lang === 'ar' ? '. أول ما الصورة توصل بتظهر هنا بالحجم الكامل.' : ' piece. It opens here at full size once the file is in.');
     lb.hidden = false;
     document.body.classList.add('is-locked');
