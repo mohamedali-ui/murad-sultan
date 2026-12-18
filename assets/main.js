@@ -299,7 +299,7 @@
     for (var ti = 0; ti < 15; ti++) {
       var tile = document.createElement('span');
       tile.className = 'tile';
-      tile.style.background = mgrads[t % mgrads.length];
+      tile.style.background = mgrads[ti % mgrads.length];
       montageScreen.appendChild(tile);
       introTiles.push(tile);
     }
