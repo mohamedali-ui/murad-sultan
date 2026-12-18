@@ -121,7 +121,7 @@
       'wa.label': 'WhatsApp me', 'footer.name': 'Murad Sultan — Graphic Design', 'footer.role': 'Graphic Design',
       'f.all': 'All', 'f.logo': 'Logos', 'f.thumbnails': 'YouTube thumbnails', 'f.posters': 'Posters',
       'f.social': 'Social media', 'f.books': 'Book covers', 'f.stories': 'Stories', 'f.video': 'Videos',
-      'pending': 'Image on the way', 'note': 'Every frame here is an empty slot waiting for a real piece. They fill in one by one.',
+      'note': 'Every frame here is an empty slot waiting for a real piece. They fill in one by one.',
       'slot': 'Work no. ', 'open': 'Open',
       'hstrip.kicker': 'Index', 'hstrip.title': 'Seven doors into the work', 'hstrip.hint': 'Scroll sideways through them', 'hstrip.meta': '2 pieces',
       'testi.kicker': 'What clients say', 'testi.title': 'Client words',
@@ -294,7 +294,7 @@
   /* -------- opening sequence: photo+bubble -> fade -> montage -> page ------- */
   var montage = $('#introMontage'), montageScreen = $('#introScreen');
   var introTiles = [];
-  if (montageScreen) {
+  if (false && montageScreen) {   /* the montage was replaced by the signature; its tiles are dead weight */
     var mgrads = [
       'linear-gradient(150deg,#3a2c75,#5a45a6)',
       'linear-gradient(150deg,#1c78bf,#22b6e8)',
@@ -333,19 +333,6 @@
       .to('.intro-backdrop img', { opacity: 0.3, duration: 0.9 }, 2.15)
       .to('.intro-skipall', { opacity: 0.35, duration: 0.4 }, 2.1)
       .to(montage, { opacity: 1, duration: 0.3 }, 2.55)
-      .fromTo(introTiles,
-        {
-          opacity: 0, scale: 0.7,
-          x: function () { return (Math.random() * 2 - 1) * 190; },
-          y: function () { return (Math.random() * 2 - 1) * 140; },
-          rotate: function () { return (Math.random() * 2 - 1) * 40; }
-        },
-        { opacity: 1, scale: 1, x: 0, y: 0, rotate: 0, duration: 0.62, stagger: 0.022, ease: 'power3.out' }, 2.62)
-      .to('.intro-chips', { opacity: 1, duration: 0.4 }, 3.15)
-      .to('.intro-screen', { scale: 1.05, duration: 0.5, ease: 'power2.inOut' }, 3.3)
-      .to('.intro-chips', { opacity: 0, duration: 0.3 }, 3.7)
-      .to(introTiles, { opacity: 0, scale: 0.55, y: -26, duration: 0.5, stagger: 0.014, ease: 'power2.in' }, 3.72)
-      .to(montage, { opacity: 0, duration: 0.35 }, 3.82)
       .to('.intro', { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, 3.95)
       .add(heroIn(), 4.05)
       .call(function () { intro.style.display = 'none'; window.dispatchEvent(new Event('intro:done')); });
@@ -608,10 +595,7 @@
       var tag = $('.ph-tag', media); if (tag) tag.remove();
       var ghost = $('.work-ghost', media); if (ghost) ghost.style.opacity = '.0';
     });
-    var note = $('.grid-note');
-    if (note) {
-      var sp = $('.ph-tag', note); if (sp) sp.textContent = 'نماذج';
-    }
+
   })();
 
   /* ------------------------------- the one object: the M monogram in 3D */
