@@ -191,17 +191,22 @@
 </section>
 
 <!-- ============================ WORK ============================ -->
+<section class="lapsec" id="machine" aria-labelledby="lapTitle">
+  <div class="lapsec-inner">
+    <p class="lapsec-kicker" data-en="Inside the machine" data-ar="جوّه الجهاز">جوّه الجهاز</p>
+    <h2 class="lapsec-title" id="lapTitle" data-en="How the work is made" data-ar="إزاي الشغل بيتعمل">إزاي الشغل بيتعمل</h2>
+    <div class="lapsec-stage" id="lapStage">
+      <canvas id="lapCanvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="lapsec-note" data-en="Layers, palette, grid, type: the same four things in every piece." data-ar="طبقات، ألوان، شبكة، خطوط: نفس الأربع حاجات في كل شغل.">طبقات، ألوان، شبكة، خطوط: نفس الأربع حاجات في كل شغل.</p>
+  </div>
+</section>
+
 <section class="work" id="work">
   <div class="container">
     <header class="work-head" dir="rtl">
       <p class="work-kicker" data-reveal data-i18n="work.kicker">Portfolio</p>
-      <div class="obj3d mono-wrap" id="workObj" aria-hidden="true">
-        <div class="mono" id="workObjCore">
-          <span class="mono-l l3">M</span>
-          <span class="mono-l l2">M</span>
-          <span class="mono-l l1">M</span>
-        </div>
-      </div>
+
       <h2 class="work-title" data-reveal data-i18n="work.title">شغلي</h2>
       <p class="work-sub" data-reveal data-i18n="work.sub">اختار نوع الشغل اللي تحب تشوفه</p>
     </header>
@@ -519,5 +524,6 @@
 <script src="assets/gsap.min.js" defer></script>
 <script src="assets/ScrollTrigger.min.js" defer></script>
 <script src="assets/main.js" defer></script>
+<script src="assets/machine.js" defer></script>
 </body>
 </html>
