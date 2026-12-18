@@ -202,7 +202,28 @@
   /* -------------------------------------------------------------- nav/progress */
   var nav = $('#nav'), progressBar = $('#progressBar'), waBtn = $('#waButton');
   var WA_NUMBER = '201120687756'; /* international form, digits only */
-  var WA_TEXT = 'السلام عليكم مراد، شفت البورتفوليو وعايز أتكلم معاك في شغل تصميم.';
+  var WA_BASE_AR = 'السلام عليكم مراد، شفت البورتفوليو وعايز أتكلم معاك في شغل تصميم.';
+  var WA_BASE_EN = 'Hi Murad, I have just been through your portfolio and I would like to talk about a design project.';
+  var activeCat = 'all';
+  var openPiece = null;
+
+  /* the enquiry carries what he is actually looking at */
+  function waText() {
+    var ar = lang !== 'en';
+    if (openPiece) {
+      var pieceCat = tx('f.' + openPiece.key) || openPiece.cat;
+      return ar
+        ? 'السلام عليكم مراد، شفت البورتفوليو وعاجبني ' + pieceCat + ' — القطعة ' + openPiece.slot + '. عايز أعمل حاجة زيها.'
+        : 'Hi Murad, I have just been through your portfolio and I like the ' + pieceCat + ' piece (slot ' + openPiece.slot + '). I would like to make something like it.';
+    }
+    if (activeCat && activeCat !== 'all') {
+      var catName = tx('f.' + activeCat);
+      return ar
+        ? 'السلام عليكم مراد، شفت البورتفوليو وعايز شغل ' + catName + '.'
+        : 'Hi Murad, I have just been through your portfolio and I would like some ' + catName + ' work.';
+    }
+    return ar ? WA_BASE_AR : WA_BASE_EN;
+  }
 
   function onScroll() {
     if (nav) nav.classList.toggle('is-stuck', window.scrollY > 20);
@@ -227,7 +248,7 @@
       toast('رقم الواتساب لسه ما وصلش — بيتحط هنا أول ما يبعته.');
       return;
     }
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT), '_blank', 'noopener');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText()), '_blank', 'noopener');
   }
   if (waBtn) {
     waBtn.addEventListener('click', function (e) { e.preventDefault(); openWhatsApp(); });
@@ -430,6 +451,7 @@
 
   function applyFilter(key) {
     if (!cards.length) return;
+    activeCat = key;
     var before = new Map();
     cards.forEach(function (c) {
       if (!c.classList.contains('is-hidden')) before.set(c, c.getBoundingClientRect());
@@ -468,8 +490,9 @@
   var lb = $('#lightbox'), lbCat = $('#lbCat'), lbTitle = $('#lbTitle'), lbNote = $('#lbNote'), lbClose = $('#lbClose'), lbGhost = $('#lbGhost');
   var lastFocus = null;
 
-  function openLightbox(cat, short, slot, src) {
+  function openLightbox(cat, short, slot, src, key) {
     if (!lb) return;
+    openPiece = { cat: cat, slot: slot, key: key || null };
     lastFocus = document.activeElement;
     lbCat.textContent = cat;
     if (lbGhost) lbGhost.textContent = short || cat;
@@ -500,12 +523,13 @@
   }
   function closeLightbox() {
     if (!lb || lb.hidden) return;
+    openPiece = null;
     lb.hidden = true;
     document.body.classList.remove('is-locked');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('.work-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () { openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot, btn); });
+    btn.addEventListener('click', function () { var card = btn.closest('.work-card'); openLightbox(btn.dataset.cat, btn.dataset.short, btn.dataset.slot, btn, card ? card.dataset.cat : null); });
   });
   if (lb) {
     $$('[data-lb-close]', lb).forEach(function (el) { el.addEventListener('click', closeLightbox); });
