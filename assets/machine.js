@@ -4,6 +4,9 @@
   var cv = document.getElementById('lapCanvas');
   if (!stage || !cv) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* phones get the still: measured, a live WebGL canvas costs this page ~55 fps on a throttled phone */
+  var isPhone = window.matchMedia('(max-width: 899px)').matches;
+  if (isPhone || reduced) return;
   var started = false, visible = false, raf = 0;
 
   function start(){
@@ -22,7 +25,7 @@
 
   function build(){
     var r = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'low-power'});
-    r.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1, phone ? 1 : 1.5));
     if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
     var scene = new THREE.Scene();
@@ -67,15 +70,26 @@
     cham.position.set(0,TH*.5-.004,BD/2-.005); lap.add(cham);
     var well = new THREE.Mesh(new THREE.BoxGeometry(BW*.94,.012,BD*.82), black); well.position.set(0,TH*.5,.02); lap.add(well);
 
-    var kw=.115, kh=.038, kd=.115, cols=21, rows=6;
-    var keys = new THREE.InstancedMesh(new THREE.BoxGeometry(kw*.86,kh,kd*.82),
-      new THREE.MeshStandardMaterial({color:0x12151f, metalness:.35, roughness:.62}), cols*rows);
-    var m4 = new THREE.Matrix4(), i=0, gx=(cols-1)*kw*.98/2, gz=(rows-1)*kd*.98/2;
-    for (var ry=0; ry<rows; ry++) for (var rx=0; rx<cols; rx++){
-      m4.makeTranslation(-gx+rx*kw*.98, TH*.5+kh*.55, -BD*.30+gz*.35+ry*kd*.98);
-      keys.setMatrixAt(i++, m4);
+    if (phone){
+      var kc = document.createElement('canvas'); kc.width = 512; kc.height = 256;
+      var kx = kc.getContext('2d');
+      kx.fillStyle = '#0b0e18'; kx.fillRect(0,0,512,256);
+      kx.fillStyle = '#1a2032';
+      for (var ky=0; ky<6; ky++) for (var kxi=0; kxi<21; kxi++){ kx.fillRect(6 + kxi*24, 6 + ky*41, 20, 34); }
+      var kplane = new THREE.Mesh(new THREE.PlaneGeometry(2.1,.95),
+        new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(kc), metalness:.25, roughness:.7}));
+      kplane.rotation.x = -Math.PI/2; kplane.position.set(0,TH*.5+.006,-0.18); lap.add(kplane);
+    } else {
+      var kw=.115, kh=.038, kd=.115, cols=21, rows=6;
+      var keys = new THREE.InstancedMesh(new THREE.BoxGeometry(kw*.86,kh,kd*.82),
+        new THREE.MeshStandardMaterial({color:0x12151f, metalness:.35, roughness:.62}), cols*rows);
+      var m4 = new THREE.Matrix4(), i=0, gx=(cols-1)*kw*.98/2, gz=(rows-1)*kd*.98/2;
+      for (var ry=0; ry<rows; ry++) for (var rx=0; rx<cols; rx++){
+        m4.makeTranslation(-gx+rx*kw*.98, TH*.5+kh*.55, -BD*.30+gz*.35+ry*kd*.98);
+        keys.setMatrixAt(i++, m4);
+      }
+      keys.instanceMatrix.needsUpdate = true; lap.add(keys);
     }
-    keys.instanceMatrix.needsUpdate = true; lap.add(keys);
 
     var padWell = new THREE.Mesh(new THREE.BoxGeometry(1.02,.006,.62), black); padWell.position.set(0,TH*.5+.002,.62); lap.add(padWell);
     var pad = new THREE.Mesh(new THREE.BoxGeometry(.98,.004,.58), new THREE.MeshStandardMaterial({color:0x2a3040, metalness:.9, roughness:.22, envMapIntensity:1.4}));
@@ -104,7 +118,7 @@
     var scr = new THREE.Mesh(new THREE.PlaneGeometry(BW-.16,lidH-.16),
       new THREE.MeshStandardMaterial({map:tex, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:1.75, metalness:0, roughness:.9}));
     scr.position.set(0,lidH/2,.035); lidG.add(scr);
-    var gl = new THREE.Mesh(new THREE.PlaneGeometry(BW-.14,lidH-.14), glass); gl.position.set(0,lidH/2,.042); lidG.add(gl);
+    if (!phone){ var gl = new THREE.Mesh(new THREE.PlaneGeometry(BW-.14,lidH-.14), glass); gl.position.set(0,lidH/2,.042); lidG.add(gl); }
     function mCanvas(w,h,bg,fg){
       var c=document.createElement('canvas'); c.width=w; c.height=h;
       var x=c.getContext('2d');
@@ -161,8 +175,17 @@
     
     function ease(t){ return t<.5 ? 2*t*t : -1+(4-2*t)*t; }
     function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+    var scrolling = false, scrollTimer = 0;
+    window.addEventListener('scroll', function(){
+      scrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function(){ scrolling = false; }, 180);
+    }, {passive:true});
+
+    var lastDraw = 0;
     function tick(){
       if (!visible){ raf = 0; return; }
+      if (scrolling){ raf = requestAnimationFrame(tick); return; }
       /* on a phone the machine never closes: the first thing seen is an open, lit laptop */
       var t = (performance.now()/1000) % (phone ? 9 : 12);
       var open, rise, spin;
@@ -191,7 +214,8 @@
       lap.rotation.y = -.55 + spin*Math.PI*2;
       lap.rotation.x = .05;
       lap.position.y = -.25 + Math.sin(t*.9)*.015;
-      r.render(scene, cam);
+      var nowMs = performance.now();
+      if (!phone || nowMs - lastDraw > 80){ lastDraw = nowMs; r.render(scene, cam); }
       raf = requestAnimationFrame(tick);
     }
     if (reduced){ visible = true; tick(); visible = false; return; }
