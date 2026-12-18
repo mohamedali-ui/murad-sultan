@@ -617,6 +617,29 @@
     window.addEventListener('resize', function () { measure(); if (hasST) ScrollTrigger.refresh(); });
   })();
 
+
+  /* ------------------------------------------- sample work compositions */
+  (function fillWork() {
+    var cards = $$('.work-card');
+    cards.forEach(function (card, i) {
+      var media = $('.work-media', card);
+      if (!media) return;
+      var img = document.createElement('img');
+      img.className = 'work-img';
+      img.src = 'assets/works/w' + (i < 10 ? '0' + i : i) + '.jpg';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      media.insertBefore(img, media.firstChild);
+      var tag = $('.ph-tag', media); if (tag) tag.remove();
+      var ghost = $('.work-ghost', media); if (ghost) ghost.style.opacity = '.0';
+    });
+    var note = $('.grid-note');
+    if (note) {
+      var sp = $('.ph-tag', note); if (sp) sp.textContent = 'نماذج';
+    }
+  })();
+
   /* ------------------------------- the one object: CSS 3D form behind شغلي */
   (function initWorkObject() {
     var wrap = $('#workObj'), core = $('#workObjCore');
