@@ -21,8 +21,10 @@
     if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
     var scene = new THREE.Scene();
+    var phone = window.matchMedia('(max-width: 899px)').matches;
     var cam = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
-    cam.position.set(0.2, 2.55, 6.6); cam.lookAt(0, 0.55, 0);
+    if (phone) { cam.position.set(0.2, 3.05, 6.0); cam.lookAt(0, 0.62, 0); }
+    else { cam.position.set(0.2, 2.55, 6.6); cam.lookAt(0, 0.55, 0); }
 
     (function env(){
       var c = document.createElement('canvas'); c.width=512; c.height=256;
@@ -152,10 +154,19 @@
     function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
     function tick(){
       if (!visible){ raf = 0; return; }
-      var t = (performance.now()/1000) % 12;
-      var open = t<1.4?0 : t<2.6? ease((t-1.4)/1.2) : t<8.4?1 : t<9.8? 1-ease((t-8.4)/1.4) : 0;
+      /* on a phone the machine never closes: the first thing seen is an open, lit laptop */
+      var t = (performance.now()/1000) % (phone ? 9 : 12);
+      var open, rise, spin;
+      if (phone){
+        open = 1;
+        rise = t<0.6?0 : t<1.6? ease((t-0.6)/1) : t<6.8?1 : t<7.6? 1-ease((t-6.8)/.8) : 0;
+        spin = t<1.2?0 : t<6.2? ease(clamp((t-1.2)/5,0,1)) : 1;
+      } else {
+        open = t<1.4?0 : t<2.6? ease((t-1.4)/1.2) : t<8.4?1 : t<9.8? 1-ease((t-8.4)/1.4) : 0;
+        rise = t<2.4?0 : t<3.4? ease((t-2.4)/1) : t<7.4?1 : t<8.2? 1-ease((t-7.4)/.8) : 0;
+        spin = t<3.6?0 : t<8? ease(clamp((t-3.6)/4.4,0,1)) : 1;
+      }
       hinge.rotation.x = (1-open)*(Math.PI/2) - open*.18;
-      var rise = t<2.4?0 : t<3.4? ease((t-2.4)/1) : t<7.4?1 : t<8.2? 1-ease((t-7.4)/.8) : 0;
       for (var k=0;k<parts.length;k++){
         var p3=parts[k], b=p3.userData.base;
         p3.position.y = b.y + rise*(.62+k*.19);
@@ -168,7 +179,6 @@
       var wakeOn = t<0.9 ? Math.min(1,t/0.25) : t<2.2 ? 1 : t<3.0 ? Math.max(0,1-(t-2.2)/0.8) : 0;
       wake.material.opacity = wakeOn;
       scr.material.emissiveIntensity = 1.75 * (t<1.6 ? 0.05 : Math.min(1,(t-1.6)/1.2));
-      var spin = t<3.6?0 : t<8? ease(clamp((t-3.6)/4.4,0,1)) : 1;
       lap.rotation.y = -.55 + spin*Math.PI*2;
       lap.rotation.x = .05;
       lap.position.y = -.25 + Math.sin(t*.9)*.015;
